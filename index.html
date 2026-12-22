@@ -8,6 +8,19 @@
 <meta name="theme-color" content="#073449">
 <meta property="og:title" content="يوسف نت">
 <meta property="og:description" content="باقات الإنترنت وأسعارها، والمناطق اللي فيها تغطية، ووين تشتري كرت.">
+<!-- معاينة الرابط في الواتساب وغيره: الصورة 1200×630 (og.jpg، تنعاد من scratchpad/og/og.js) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.yousefnet.com/">
+<meta property="og:site_name" content="يوسف نت">
+<meta property="og:locale" content="ar_YE">
+<meta property="og:image" content="https://www.yousefnet.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="يوسف نت: إنترنت لاسلكي سريع في منطقتك">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.yousefnet.com/">
+<!-- لقوقل: اسم الشبكة وشعارها وإيميلها -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "يوسف نت", "alternateName": "Yousef Net", "url": "https://www.yousefnet.com/", "logo": "https://www.yousefnet.com/og.jpg", "description": "شبكة إنترنت لاسلكي: باقات الإنترنت وأسعارها، والمناطق اللي فيها تغطية، ووين تشتري كرت.", "email": "support@yousefnet.com"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -70,8 +83,55 @@
         animation: sk 1.2s infinite; border-radius: 14px; height: 110px; }
   @keyframes sk { to { background-position: -200% 0; } }
   @media (prefers-reduced-motion: reduce) { .sk { animation: none; } html { scroll-behavior: auto; } }
-  footer { margin-top: 30px; padding: 22px 0 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  footer { margin-top: 30px; padding: 22px 0 90px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
   footer .links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 8px; }
+
+  /* «راسلنا» (web_chat_send / web_chat_poll): نص بس، المحادثة توصل «رسائل الزبائن» في التطبيق */
+  .fab { position: fixed; left: 16px; bottom: 16px; z-index: 20; display: flex; align-items: center; gap: 8px; border: 0; cursor: pointer;
+         background: #00A884; color: #fff; font: inherit; font-weight: 700; border-radius: 999px; padding: 12px 18px 12px 16px;
+         box-shadow: 0 6px 18px rgba(0,0,0,.22); }
+  .fab svg { width: 22px; height: 22px; fill: #fff; }
+  .fab .n { background: #fff; color: #00A884; border-radius: 999px; min-width: 22px; height: 22px; display: grid; place-items: center; font-size: 13px; padding: 0 6px; }
+  #wc { position: fixed; z-index: 30; left: 16px; bottom: 16px; width: 380px; height: min(600px, calc(100vh - 32px)); display: flex; flex-direction: column;
+        background: #EFEAE2; border-radius: 18px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.3); }
+  @media (max-width: 600px) { #wc { inset: 0; width: auto; height: auto; border-radius: 0; } }
+  @media (prefers-color-scheme: dark) { #wc { background: #0B141A; } }
+  #wc .hd { background: var(--navy); color: #fff; display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+  #wc .av { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.15); display: grid; place-items: center; font-weight: 700;
+            background-size: cover; background-position: center; flex-shrink: 0; }
+  #wc .hd .t { flex: 1; min-width: 0; line-height: 1.35; }
+  #wc .hd b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #wc .hd small { color: #C9E6F5; display: flex; align-items: center; gap: 5px; }
+  #wc .hd small i { width: 8px; height: 8px; border-radius: 50%; background: #25D366; display: inline-block; }
+  #wc .x { background: none; border: 0; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; padding: 4px 8px; }
+  #wc .ms { flex: 1; overflow-y: auto; padding: 12px 10px; display: flex; flex-direction: column; gap: 4px; }
+  #wc .m { max-width: 82%; padding: 6px 10px 4px; border-radius: 10px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15.5px;
+           box-shadow: 0 1px 1px rgba(0,0,0,.08); color: #111B21; background: #fff; align-self: flex-start; }
+  #wc .m.me { background: #D9FDD3; align-self: flex-end; }
+  @media (prefers-color-scheme: dark) { #wc .m { background: #1F2C34; color: #E9EDEF; } #wc .m.me { background: #144D37; } }
+  #wc .m .tm { display: block; text-align: left; font-size: 11px; color: #667781; margin-top: 2px; }
+  @media (prefers-color-scheme: dark) { #wc .m .tm { color: #8696A0; } }
+  #wc .m.del { font-style: italic; color: #667781; }
+  #wc .m img { display: block; max-width: 100%; max-height: 300px; border-radius: 8px; margin-bottom: 4px; }
+  #wc .m audio { width: 230px; max-width: 100%; }
+  #wc .m.pend .tm::after { content: ' 🕒'; }
+  #wc .nt { align-self: center; background: #FFF3C4; color: #54430A; font-size: 13px; border-radius: 8px; padding: 4px 10px; text-align: center; }
+  #wc .who { background: var(--card); color: var(--ink); padding: 12px; display: grid; gap: 8px; border-top: 1px solid var(--line); }
+  #wc .who input, #wc .bar textarea { font: inherit; border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; background: var(--bg); color: var(--ink); width: 100%; }
+  #wc .bar { display: flex; gap: 8px; align-items: flex-end; padding: 8px; background: #F0F2F5; }
+  @media (prefers-color-scheme: dark) { #wc .bar { background: #1F2C34; } }
+  #wc .bar textarea { resize: none; border-radius: 20px; max-height: 120px; border: 0; background: var(--card); }
+  #wc .snd { width: 42px; height: 42px; border-radius: 50%; border: 0; background: #00A884; display: grid; place-items: center; cursor: pointer; flex-shrink: 0; }
+  #wc .snd svg { width: 20px; height: 20px; fill: #fff; transform: scaleX(-1); }
+  #wc .snd:disabled { opacity: .5; }
+  /* «تبي تبيع كروتنا؟» → site_shop_request */
+  form.sell { background: var(--card); border-radius: 16px; padding: 16px; display: grid; gap: 10px; box-shadow: 0 2px 10px rgba(7,52,73,.07); max-width: 520px; }
+  form.sell label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
+  form.sell input, form.sell textarea { font: inherit; font-weight: 400; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); width: 100%; }
+  form.sell input[dir=ltr] { text-align: right; }
+  .sMsg { font-size: 14px; min-height: 1em; }
+  .sMsg.ok { color: #0B7A4B; font-weight: 700; } .sMsg.err { color: #C0392B; }
+  @media (prefers-color-scheme: dark) { .sMsg.ok { color: #5BD69A; } .sMsg.err { color: #FF8A80; } }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -98,6 +158,7 @@
     <a href="#areas">التغطية</a>
     <a href="#shops">وين أشتري كرت</a>
     <a href="#how">كيف أدخل</a>
+    <a href="#sell">بيع كروتنا</a>
     <a href="#contact">تواصل</a>
   </div>
 </nav>
@@ -111,8 +172,19 @@
 
   <section id="areas">
     <h2>المناطق اللي فيها تغطية</h2>
-    <p class="sub">لو منطقتك مو هنا راسلنا، يمكن التغطية واصلتك أو قريب نوصلك.</p>
+    <p class="sub">لو منطقتك مو هنا <a href="#want">اطلب التغطية لها</a>، يمكن واصلتك أو قريب نوصلك.</p>
     <div class="chips" id="areaList"><span class="muted">لحظة…</span></div>
+    <h3 id="want" style="margin:22px 0 4px;font-size:18px">منطقتك ما فيها تغطية؟</h3>
+    <p class="sub">اكتب منطقتك ورقمك، ولما توصل التغطية نرسل لك. كل ما زادت الطلبات من منطقة، كانت أقرب.</p>
+    <form class="sell" id="covF" novalidate>
+      <label>المنطقة أو الحارة<input id="cArea" maxlength="60" required></label>
+      <label>اسمك<input id="cName" maxlength="40" autocomplete="name"></label>
+      <label>رقم جوالك (واتساب)<input id="cPhone" maxlength="16" inputmode="tel" required autocomplete="tel" dir="ltr"></label>
+      <button type="button" class="btn" id="cLoc" style="justify-content:center;border:1px solid var(--line);font:inherit;font-weight:600;cursor:pointer;background:var(--bg);color:var(--ink)">📍 أضف موقعي (اختياري)</button>
+      <label>ملاحظة (اختياري)<textarea id="cNote" maxlength="300" rows="2" placeholder="مثلاً: جنب المدرسة، والبيوت عندنا كثير"></textarea></label>
+      <button type="submit" class="btn wa" id="cBtn" style="justify-content:center;border:0;font:inherit;font-weight:700;cursor:pointer;background:var(--navy)">اطلب التغطية</button>
+      <div class="sMsg" id="cMsg" role="status"></div>
+    </form>
   </section>
 
   <section id="shops">
@@ -132,15 +204,30 @@
     </ol>
   </section>
 
+  <section id="sell">
+    <h2>تبي تبيع كروتنا في محلك؟</h2>
+    <p class="sub">اكتب بيانات محلك ونتواصل معك.</p>
+    <form class="sell" id="sellF" novalidate>
+      <label>اسم المحل<input id="sShop" maxlength="60" required autocomplete="organization"></label>
+      <label>اسمك<input id="sOwner" maxlength="40" autocomplete="name"></label>
+      <label>المنطقة أو الحارة<input id="sArea" maxlength="60"></label>
+      <label>رقم جوالك (واتساب)<input id="sPhone" maxlength="16" inputmode="tel" required autocomplete="tel" dir="ltr"></label>
+      <label>ملاحظة (اختياري)<textarea id="sNote" maxlength="300" rows="2"></textarea></label>
+      <button type="submit" class="btn wa" id="sBtn" style="justify-content:center;border:0;font:inherit;font-weight:700;cursor:pointer;background:var(--navy)">إرسال الطلب</button>
+      <div class="sMsg" id="sMsg" role="status"></div>
+    </form>
+  </section>
+
   <section id="contact">
     <h2>تواصل معنا</h2>
     <div class="btns" style="margin-top:6px">
+      <button type="button" class="btn wa" data-chat style="border:0;font:inherit;font-weight:700;cursor:pointer;background:#00A884">💬 راسلنا هنا</button>
       <a class="btn wa" href="https://wa.yousefnet.com" rel="noopener">واتساب</a>
       <a class="btn" style="background:var(--card);color:var(--ink);border:1px solid var(--line)" href="https://news.yousefnet.com/news.html">قناة يوسف نت</a>
       <a class="btn" style="background:var(--card);color:var(--ink);border:1px solid var(--line)" href="https://card.yousefnet.com/status.html">حالة الشبكة الحين</a>
     </div>
     <p class="sub" style="margin-top:12px">الإيميل: <a class="ltr" href="mailto:support@yousefnet.com">support@yousefnet.com</a></p>
-    <p class="sub">عندك محل وتبي تبيع كروتنا؟ راسلنا على الواتساب.</p>
+    <p class="sub">عندك محل وتبي تبيع كروتنا؟ <a href="#sell">سجّل طلبك هنا</a>.</p>
   </section>
 </main>
 
@@ -154,6 +241,29 @@
     <div>© <span id="yr"></span> يوسف نت</div>
   </div>
 </footer>
+
+<button type="button" class="fab" id="fab" data-chat aria-label="راسلنا">
+  <svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
+  <span>راسلنا</span><span class="n" id="fabN" hidden></span>
+</button>
+<div id="wc" role="dialog" aria-label="راسلنا" hidden>
+  <div class="hd">
+    <div class="av" id="wcAv">ي</div>
+    <div class="t"><b id="wcName">يوسف نت</b><small id="wcSub">اكتب سؤالك ونرد عليك هنا</small></div>
+    <button type="button" class="x" id="wcX" aria-label="إغلاق">×</button>
+  </div>
+  <div class="ms" id="wcMs"></div>
+  <form class="who" id="wcWho" hidden>
+    <div>قبل ما نرسل: وش اسمك؟</div>
+    <input id="wcN" maxlength="40" placeholder="الاسم" autocomplete="name" required>
+    <input id="wcP" maxlength="16" inputmode="tel" placeholder="رقم جوالك (اختياري، عشان نتواصل معك)" autocomplete="tel">
+    <button type="submit" class="btn wa" style="justify-content:center;border:0;font:inherit;font-weight:700;background:#00A884">إرسال</button>
+  </form>
+  <form class="bar" id="wcBar">
+    <textarea id="wcT" rows="1" maxlength="500" placeholder="اكتب رسالتك…"></textarea>
+    <button type="submit" class="snd" id="wcS" aria-label="إرسال"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button>
+  </form>
+</div>
 
 <script>
   const SUPABASE_URL = 'https://aknkwzcgaenbmekmzwwj.supabase.co';
@@ -204,7 +314,7 @@
   }
   function renderAreas(list) {
     const box = $('areaList');
-    if (!list.length) { box.replaceChildren(el('span', 'muted', 'راسلنا ونقولك لو فيه تغطية عندك.')); return; }
+    if (!list.length) { box.replaceChildren(el('span', 'muted', 'اكتب منطقتك تحت ونقولك لو فيه تغطية عندك.')); return; }
     box.replaceChildren(...list.map((a) => el('span', 'chip', a)));
   }
   let shops = [];
@@ -252,6 +362,268 @@
       $('shopList').replaceChildren();
     }
   })();
+
+  // ===== راسلنا =====
+  const W = { dev: null, rev: null, msgs: [], pend: [], notes: [], open: false, timer: null, seen: 0, busy: false };
+  try {
+    W.dev = localStorage.getItem('yn-web-dev');
+    W.seen = Number(localStorage.getItem('yn-web-seen') || 0);
+  } catch (e) {}
+  function newDev() {
+    const a = new Uint8Array(16); crypto.getRandomValues(a);
+    return Array.from(a, (b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  async function rpc(fn, body) {
+    const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: { 'apikey': ANON_KEY, 'Authorization': 'Bearer ' + ANON_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body || {}),
+    });
+    if (!r.ok) throw new Error(r.status);
+    const t = await r.text();
+    return t ? JSON.parse(t) : null;
+  }
+  function hm(at) {
+    const d = new Date(at); let h = d.getHours(); const m = d.getMinutes();
+    const ap = h < 12 ? 'ص' : 'م'; h = h % 12 || 12;
+    return h + ':' + String(m).padStart(2, '0') + '\u00a0' + ap;
+  }
+  function note(t) { W.notes.push({ t, until: Date.now() + 20000 }); render(); }
+  function render() {
+    const box = $('wcMs');
+    const atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
+    const out = [];
+    if (!W.msgs.length && !W.pend.length) {
+      const w = el('div', 'm', 'هلا 👋 اسألنا عن الباقات أو التغطية في منطقتك أو أي شي، ونرد عليك هنا.');
+      out.push(w);
+    }
+    for (const m of W.msgs) {
+      const b = el('div', 'm' + (m.admin ? '' : ' me') + (m.deleted ? ' del' : ''));
+      if (m.deleted) b.textContent = 'انحذفت هذي الرسالة';
+      else {
+        const url = m.media ? SUPABASE_URL + '/storage/v1/object/public/chat/' + m.media.split('/').map(encodeURIComponent).join('/') : null;
+        if (url && m.mk === 'image') { const i = el('img'); i.src = url; i.alt = 'صورة'; i.loading = 'lazy'; b.appendChild(i); }
+        else if (url && m.mk === 'voice') { const a = el('audio'); a.controls = true; a.preload = 'none'; a.src = url; b.appendChild(a); }
+        else if (url && m.mk === 'file') { const a = el('a', '', '📄 ' + (m.mn || 'ملف')); a.href = url; a.target = '_blank'; a.rel = 'noopener'; b.appendChild(a); }
+        else b.appendChild(document.createTextNode(m.text || ''));
+      }
+      b.appendChild(el('span', 'tm', (m.ed ? 'معدّلة · ' : '') + hm(m.at)));
+      out.push(b);
+    }
+    for (const p of W.pend) {
+      const b = el('div', 'm me pend', p.text);
+      b.appendChild(el('span', 'tm', hm(p.at)));
+      out.push(b);
+    }
+    const now = Date.now();
+    W.notes = W.notes.filter((n) => n.until > now);
+    for (const n of W.notes) out.push(el('div', 'nt', n.t));
+    box.replaceChildren(...out);
+    if (atEnd || W.forceEnd) { box.scrollTop = box.scrollHeight; W.forceEnd = false; }
+    badge();
+  }
+  function badge() {
+    const unread = W.msgs.filter((m) => m.admin && m.id > W.seen).length;
+    $('fabN').hidden = W.open || !unread;
+    $('fabN').textContent = unread;
+  }
+  async function poll() {
+    if (!W.dev || W.busy) return;
+    W.busy = true;
+    try {
+      const r = await rpc('web_chat_poll', { p_device: W.dev, p_rev: W.rev, p_read: W.open });
+      if (r && r.msgs) { W.rev = r.rev; W.msgs = r.msgs; W.blocked = r.blocked; render(); }
+      if (W.open) markSeen();
+    } catch (e) {} finally { W.busy = false; }
+  }
+  function markSeen() {
+    const last = W.msgs.reduce((a, m) => (m.admin && m.id > a ? m.id : a), W.seen);
+    if (last !== W.seen) { W.seen = last; try { localStorage.setItem('yn-web-seen', String(last)); } catch (e) {} }
+    badge();
+  }
+  function schedule() {
+    clearTimeout(W.timer);
+    if (!W.dev) return;
+    // مفتوحة: كل 4 ثواني، مقفولة: كل دقيقة (عدّاد الردود على الزر)، والصفحة مخفية: ما يسأل
+    W.timer = setTimeout(async () => { if (!document.hidden) await poll(); schedule(); }, W.open ? 4000 : 60000);
+  }
+  async function loadProfile() {
+    try {
+      const p = await rpc('chat_admin_profile');
+      if (!p) return;
+      if (p.name) $('wcName').textContent = p.name;
+      $('wcAv').textContent = (p.name || 'يوسف نت').trim().charAt(0);
+      if (p.avatar && /^[A-Za-z0-9_./-]+$/.test(p.avatar)) {
+        $('wcAv').style.backgroundImage = 'url("' + SUPABASE_URL + '/storage/v1/object/public/chat/' + p.avatar + '")';
+        $('wcAv').textContent = '';
+      }
+      const sub = $('wcSub');
+      if (p.online) { sub.replaceChildren(el('i'), document.createTextNode('متصل الحين')); }
+      else sub.textContent = p.status || 'اكتب سؤالك ونرد عليك هنا';
+    } catch (e) {}
+  }
+  function openChat() {
+    W.open = true;
+    $('wc').hidden = false; $('fab').hidden = true;
+    W.forceEnd = true;
+    render(); loadProfile(); poll(); schedule();
+    setTimeout(() => $('wcT').focus(), 50);
+    try { history.pushState({ wc: 1 }, ''); } catch (e) {}
+  }
+  function closeChat(fromBack) {
+    if (!W.open) return;
+    W.open = false;
+    $('wc').hidden = true; $('fab').hidden = false;
+    badge(); schedule();
+    if (!fromBack && history.state && history.state.wc) history.back();
+  }
+  document.querySelectorAll('[data-chat]').forEach((b) => b.addEventListener('click', openChat));
+  $('wcX').addEventListener('click', () => closeChat(false));
+  addEventListener('popstate', () => closeChat(true));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeChat(false); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && W.open) poll(); });
+
+  const ERR = {
+    blocked: 'ما تقدر ترسل رسائل من هنا.',
+    too_many: 'أرسلت رسائل كثير: جرّب بعد شوي.',
+    invalid: 'الرسالة طويلة أو فاضية.',
+  };
+  async function send(text, name, phone) {
+    if (!W.dev) { W.dev = newDev(); try { localStorage.setItem('yn-web-dev', W.dev); } catch (e) {} }
+    const p = { text, at: new Date().toISOString() };
+    W.pend.push(p); W.forceEnd = true; render();
+    try {
+      const r = await rpc('web_chat_send', { p_device: W.dev, p_text: text, p_name: name || null, p_phone: phone || null,
+                                             p_ua: navigator.userAgent.slice(0, 300) });
+      W.pend.splice(W.pend.indexOf(p), 1);
+      if (r && r.error === 'need_name') { $('wcT').value = text; askName(); render(); return; }
+      if (r && r.error) { $('wcT').value = text; note(ERR[r.error] || 'ما انرسلت: جرّب مرة ثانية.'); return; }
+      W.rev = null; await poll(); schedule();
+    } catch (e) {
+      W.pend.splice(W.pend.indexOf(p), 1);
+      $('wcT').value = text;
+      note('ما انرسلت: تأكد إنك متصل بالنت وجرّب ثاني.');
+    }
+  }
+  function askName() {
+    $('wcWho').hidden = false; $('wcBar').hidden = true;
+    try { $('wcN').value = localStorage.getItem('yn-web-name') || ''; } catch (e) {}
+    $('wcN').focus();
+  }
+  $('wcBar').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const t = $('wcT').value.trim();
+    if (!t) return;
+    let known = false;
+    try { known = !!localStorage.getItem('yn-web-name'); } catch (e2) {}
+    if (!known && !W.msgs.length) { askName(); return; }
+    $('wcT').value = ''; autoGrow();
+    send(t);
+  });
+  $('wcWho').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const n = $('wcN').value.trim(), ph = $('wcP').value.trim(), t = $('wcT').value.trim();
+    if (!n) { $('wcN').focus(); return; }
+    try { localStorage.setItem('yn-web-name', n); } catch (e2) {}
+    $('wcWho').hidden = true; $('wcBar').hidden = false;
+    $('wcT').value = ''; autoGrow();
+    if (t) send(t, n, ph);
+  });
+  function autoGrow() { const t = $('wcT'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 120) + 'px'; }
+  $('wcT').addEventListener('input', autoGrow);
+  $('wcT').addEventListener('keydown', (e) => {
+    // الكمبيوتر: Enter يرسل وShift+Enter سطر جديد
+    if (e.key === 'Enter' && !e.shiftKey && matchMedia('(pointer: fine)').matches) { e.preventDefault(); $('wcBar').requestSubmit(); }
+  });
+  if (W.dev) { poll(); schedule(); }
+
+
+  // ===== منطقتك ما فيها تغطية؟ =====
+  function formDev() {
+    let dev = null;
+    try { dev = localStorage.getItem('yn-web-sdev'); } catch (e) {}
+    if (!dev) { dev = newDev(); try { localStorage.setItem('yn-web-sdev', dev); } catch (e) {} }
+    return dev;
+  }
+  let covLoc = null;
+  $('cLoc').addEventListener('click', () => {
+    const b = $('cLoc');
+    if (!navigator.geolocation) { b.textContent = 'جوالك ما يدعم تحديد الموقع'; return; }
+    b.disabled = true; b.textContent = '📍 يحدّد موقعك…';
+    navigator.geolocation.getCurrentPosition((p) => {
+      covLoc = { lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy || 0) };
+      b.disabled = false; b.textContent = '✅ انضاف موقعك (اضغط للتحديث)';
+    }, () => {
+      b.disabled = false; b.textContent = '📍 ما قدرنا نحدد موقعك: اسمح بالموقع وجرّب ثاني';
+    }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 });
+  });
+  $('covF').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = $('cMsg'), btn = $('cBtn');
+    const area = $('cArea').value.trim(), phone = $('cPhone').value.replace(/[^0-9]/g, '');
+    msg.className = 'sMsg err';
+    if (area.length < 2) { msg.textContent = 'اكتب اسم منطقتك.'; $('cArea').focus(); return; }
+    if (phone.length < 7 || phone.length > 15) { msg.textContent = 'اكتب رقم جوالك صح.'; $('cPhone').focus(); return; }
+    btn.disabled = true; msg.className = 'sMsg'; msg.textContent = 'يرسل…';
+    try {
+      const r = await rpc('site_coverage_request', { p_device: formDev(), p_area: area, p_name: $('cName').value.trim() || null,
+        p_phone: phone, p_lat: covLoc ? covLoc.lat : null, p_lng: covLoc ? covLoc.lng : null, p_acc: covLoc ? covLoc.acc : null,
+        p_note: $('cNote').value.trim() || null, p_ua: navigator.userAgent.slice(0, 300) });
+      if (r && r.ok) {
+        msg.className = 'sMsg ok';
+        msg.textContent = r.again ? '✅ طلبك عندنا من قبل وتحدّث. نرسل لك أول ما توصل التغطية.'
+          : (r.n > 1 ? '✅ وصلنا طلبك، وصاروا ' + r.n + ' طلبات من منطقتك. نرسل لك أول ما توصل التغطية.'
+                     : '✅ وصلنا طلبك. نرسل لك أول ما توصل التغطية.');
+        $('covF').querySelectorAll('input,textarea').forEach((i) => { i.value = ''; });
+        covLoc = null; $('cLoc').textContent = '📍 أضف موقعي (اختياري)';
+      } else {
+        msg.className = 'sMsg err';
+        msg.textContent = { too_many: 'أرسلت طلبات كثير: جرّب بكرة.', phone: 'اكتب رقم جوالك صح.', area: 'اكتب اسم منطقتك.' }[r && r.error]
+          || 'ما انرسل: جرّب مرة ثانية.';
+      }
+    } catch (e3) {
+      msg.className = 'sMsg err';
+      msg.textContent = 'ما انرسل: تأكد إنك متصل بالنت وجرّب ثاني.';
+    } finally {
+      btn.disabled = false;
+      msg.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  });
+
+  // ===== تبي تبيع كروتنا؟ =====
+  $('sellF').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = $('sMsg'), btn = $('sBtn');
+    const shop = $('sShop').value.trim(), phone = $('sPhone').value.replace(/[^0-9]/g, '');
+    msg.className = 'sMsg err';
+    if (!shop) { msg.textContent = 'اكتب اسم المحل.'; $('sShop').focus(); return; }
+    if (phone.length < 7 || phone.length > 15) { msg.textContent = 'اكتب رقم جوالك صح.'; $('sPhone').focus(); return; }
+    // رقم لحاله (مو رقم المحادثة): عشان اللي سجّل طلب وما راسل ما تسأل صفحته عن محادثة كل دقيقة
+    const dev = formDev();
+    btn.disabled = true; msg.className = 'sMsg'; msg.textContent = 'يرسل…';
+    try {
+      const r = await rpc('site_shop_request', { p_device: dev, p_shop: shop, p_owner: $('sOwner').value.trim() || null,
+        p_area: $('sArea').value.trim() || null, p_phone: phone, p_note: $('sNote').value.trim() || null,
+        p_ua: navigator.userAgent.slice(0, 300) });
+      if (r && r.ok) {
+        msg.className = 'sMsg ok';
+        msg.textContent = r.again ? '✅ طلبك عندنا من قبل وتحدّث، ونتواصل معك قريب.' : '✅ وصلنا طلبك، ونتواصل معك قريب على رقمك.';
+        $('sellF').querySelectorAll('input,textarea').forEach((i) => { i.value = ''; });
+      } else {
+        msg.className = 'sMsg err';
+        msg.textContent = { too_many: 'أرسلت طلبات كثير: جرّب بكرة أو راسلنا على الواتساب.', phone: 'اكتب رقم جوالك صح.',
+                            name: 'اكتب اسم المحل.' }[r && r.error] || 'ما انرسل: جرّب مرة ثانية.';
+      }
+    } catch (e3) {
+      msg.className = 'sMsg err';
+      msg.textContent = 'ما انرسل: تأكد إنك متصل بالنت وجرّب ثاني.';
+    } finally {
+      btn.disabled = false;
+      // الزر العائم «راسلنا» كان يغطي الرسالة في الجوال الصغير
+      msg.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  });
 </script>
+<!-- Cloudflare Web Analytics: الزيارات بس، بدون كوكيز (رابط الصفحة هنا ما فيه بيانات الزبون) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d16556c56c024b95a8fdf84b3430425b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
