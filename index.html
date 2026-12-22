@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>يوسف نت · إنترنت لاسلكي</title>
+<meta name="description" content="شبكة يوسف نت: باقات الإنترنت وأسعارها، المناطق اللي فيها تغطية، ووين تشتري كرت.">
+<meta name="theme-color" content="#073449">
+<meta property="og:title" content="يوسف نت">
+<meta property="og:description" content="باقات الإنترنت وأسعارها، والمناطق اللي فيها تغطية، ووين تشتري كرت.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* موقع الشبكة (update_v127): الباقات والمناطق والمحلات من site_info()، والباقي ثابت */
+  :root { --navy: #073449; --sky: #5BC2EE; --bg: #F4F8FA; --card: #fff; --ink: #10222C; --muted: #5E7480; --line: #E2EBF0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #08202C; --card: #0E2C3B; --ink: #EAF4F8; --muted: #9DB6C2; --line: #1C3E4F; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; line-height: 1.7; }
+  a { color: inherit; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+  header.hero { background: linear-gradient(160deg, #073449 0%, #0B4D6B 60%, #12698F 100%); color: #fff; padding: 34px 0 40px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand .lg { width: 48px; height: 48px; border-radius: 14px; background: rgba(255,255,255,.12); display: grid; place-items: center; }
+  .brand .lg svg { width: 30px; height: 30px; }
+  .brand b { font-size: 24px; }
+  .hero h1 { font-size: 30px; line-height: 1.4; margin: 22px 0 8px; }
+  .hero p { color: #C9E6F5; margin: 0 0 20px; font-size: 16px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; border-radius: 12px;
+         padding: 11px 16px; background: #fff; color: var(--navy); }
+  .btn.ghost { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.3); }
+  .btn.wa { background: #25D366; color: #fff; }
+  nav.tabs { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav.tabs .wrap { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  nav.tabs a { white-space: nowrap; text-decoration: none; color: var(--muted); font-weight: 600; padding: 12px 10px; }
+  section { padding: 26px 0 6px; }
+  h2 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 14px; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 12px; }
+  .pkg { background: var(--card); border-radius: 16px; padding: 16px 14px; box-shadow: 0 2px 10px rgba(7,52,73,.07);
+         border-top: 5px solid var(--c, var(--sky)); text-align: center; }
+  .pkg .d { font-size: 22px; font-weight: 700; overflow-wrap: anywhere; }
+  .pkg .v { color: var(--muted); font-size: 14px; }
+  .pkg .p { margin-top: 8px; font-size: 20px; font-weight: 700; color: var(--c, var(--navy)); }
+  @media (prefers-color-scheme: dark) { .pkg .p { color: var(--sky); } }
+  .pkg .p small { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-weight: 600; }
+  .shop { background: var(--card); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; box-shadow: 0 2px 10px rgba(7,52,73,.07);
+          display: flex; align-items: center; gap: 12px; }
+  .shop .i { flex: 1; min-width: 0; }
+  .shop b { display: block; font-size: 17px; overflow-wrap: anywhere; }
+  .shop .a { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+  .shop .acts { display: flex; gap: 6px; flex-shrink: 0; }
+  .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--bg); border: 1px solid var(--line); text-decoration: none; }
+  .ic svg { width: 20px; height: 20px; fill: var(--navy); }
+  @media (prefers-color-scheme: dark) { .ic svg { fill: var(--sky); } }
+  .ic.wa svg { fill: #25D366; }
+  .filter { width: 100%; font: inherit; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); margin-bottom: 12px; }
+  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 10px; }
+  ol.steps li { counter-increment: s; background: var(--card); border-radius: 14px; padding: 12px 14px 12px 14px; display: flex; gap: 12px; align-items: flex-start; }
+  ol.steps li::before { content: counter(s); flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #fff;
+                        display: grid; place-items: center; font-weight: 700; }
+  .ltr { direction: ltr; unicode-bidi: isolate; font-weight: 700; }
+  .muted { color: var(--muted); }
+  .sk { background: linear-gradient(90deg, var(--line) 25%, var(--card) 50%, var(--line) 75%); background-size: 200% 100%;
+        animation: sk 1.2s infinite; border-radius: 14px; height: 110px; }
+  @keyframes sk { to { background-position: -200% 0; } }
+  @media (prefers-reduced-motion: reduce) { .sk { animation: none; } html { scroll-behavior: auto; } }
+  footer { margin-top: 30px; padding: 22px 0 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 8px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <span class="lg"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 21a1.6 1.6 0 1 0 0-3.2A1.6 1.6 0 0 0 12 21zm-4.2-4.6 1.4 1.4a4 4 0 0 1 5.6 0l1.4-1.4a6 6 0 0 0-8.4 0zM5 13.6 6.4 15a8 8 0 0 1 11.2 0l1.4-1.4a10 10 0 0 0-14 0zm-2.8-2.8 1.4 1.4a12 12 0 0 1 16.8 0l1.4-1.4a14 14 0 0 0-19.6 0z"/></svg></span>
+      <b>يوسف نت</b>
+    </div>
+    <h1>إنترنت لاسلكي سريع في منطقتك</h1>
+    <p>اشترِ كرت من أقرب محل، اتصل بشبكة يوسف نت، واكتب رقم الكرت. بس كذا.</p>
+    <div class="btns">
+      <a class="btn" href="#packages">الباقات والأسعار</a>
+      <a class="btn wa" href="https://wa.yousefnet.com" rel="noopener">واتساب</a>
+      <a class="btn ghost" href="https://news.yousefnet.com/news.html">العروض والسحوبات</a>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="أقسام الصفحة">
+  <div class="wrap">
+    <a href="#packages">الباقات</a>
+    <a href="#areas">التغطية</a>
+    <a href="#shops">وين أشتري كرت</a>
+    <a href="#how">كيف أدخل</a>
+    <a href="#contact">تواصل</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="packages">
+    <h2>الباقات والأسعار</h2>
+    <p class="sub">سعر الكرت للزبون، والمدة من أول ما تدخل.</p>
+    <div class="grid" id="pkgs"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+  </section>
+
+  <section id="areas">
+    <h2>المناطق اللي فيها تغطية</h2>
+    <p class="sub">لو منطقتك مو هنا راسلنا، يمكن التغطية واصلتك أو قريب نوصلك.</p>
+    <div class="chips" id="areaList"><span class="muted">لحظة…</span></div>
+  </section>
+
+  <section id="shops">
+    <h2>وين أشتري كرت</h2>
+    <p class="sub">المحلات اللي تبيع كروت يوسف نت.</p>
+    <input class="filter" id="shopQ" type="search" placeholder="ابحث باسم المحل أو المنطقة" hidden>
+    <div id="shopList"><span class="muted">لحظة…</span></div>
+  </section>
+
+  <section id="how">
+    <h2>كيف أدخل النت</h2>
+    <ol class="steps">
+      <li><span>اشترِ كرت من أي محل في القائمة فوق.</span></li>
+      <li><span>من إعدادات الواي فاي في جوالك اتصل بشبكة يوسف نت.</span></li>
+      <li><span>تطلع لك صفحة الدخول لحالها (لو ما طلعت افتح <span class="ltr">yousefnet.com</span>).</span></li>
+      <li><span>اكتب رقم الكرت واضغط دخول، أو امسح الباركود اللي على الكرت.</span></li>
+    </ol>
+  </section>
+
+  <section id="contact">
+    <h2>تواصل معنا</h2>
+    <div class="btns" style="margin-top:6px">
+      <a class="btn wa" href="https://wa.yousefnet.com" rel="noopener">واتساب</a>
+      <a class="btn" style="background:var(--card);color:var(--ink);border:1px solid var(--line)" href="https://news.yousefnet.com/news.html">قناة يوسف نت</a>
+      <a class="btn" style="background:var(--card);color:var(--ink);border:1px solid var(--line)" href="https://card.yousefnet.com/status.html">حالة الشبكة الحين</a>
+    </div>
+    <p class="sub" style="margin-top:12px">الإيميل: <a class="ltr" href="mailto:support@yousefnet.com">support@yousefnet.com</a></p>
+    <p class="sub">عندك محل وتبي تبيع كروتنا؟ راسلنا على الواتساب.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://news.yousefnet.com/news.html">القناة</a>
+      <a href="https://card.yousefnet.com/status.html">حالة الشبكة</a>
+      <a href="https://card.yousefnet.com/shops.html">دليل أصحاب المحلات</a>
+    </div>
+    <div>© <span id="yr"></span> يوسف نت</div>
+  </div>
+</footer>
+
+<script>
+  const SUPABASE_URL = 'https://aknkwzcgaenbmekmzwwj.supabase.co';
+  const ANON_KEY = 'sb_publishable_TGWs81AlDWEOKyJC_g5uAA_Z49QGMhQ';
+  const $ = (id) => document.getElementById(id);
+  $('yr').textContent = new Date().getFullYear();
+
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  const money = (n) => Number(n).toLocaleString('en-US');
+  // أرقام اليمن 9 أرقام تبدأ بـ 7 → 967 (نفس waPhone في التطبيق)
+  function waNum(p) {
+    let d = String(p || '').replace(/\D/g, '');
+    if (d.startsWith('00')) d = d.slice(2);
+    if (d.length === 9 && d[0] === '7') d = '967' + d;
+    return d.length >= 10 ? d : null;
+  }
+  const ICONS = {
+    map: 'M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z',
+    call: 'M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z',
+    wa: 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.9-4.2-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z',
+  };
+  function icon(kind, href, label) {
+    const a = el('a', 'ic' + (kind === 'wa' ? ' wa' : ''));
+    a.href = href; a.setAttribute('aria-label', label); a.rel = 'noopener';
+    if (kind !== 'call') a.target = '_blank';
+    a.innerHTML = '<svg viewBox="0 0 24 24"><path d="' + ICONS[kind] + '"/></svg>';
+    return a;
+  }
+
+  function renderPackages(list) {
+    const box = $('pkgs');
+    if (!list.length) { box.replaceChildren(el('span', 'muted', 'راسلنا على الواتساب نعطيك الباقات.')); return; }
+    box.replaceChildren(...list.map((p) => {
+      const c = el('div', 'pkg');
+      if (/^#[0-9a-fA-F]{6}$/.test(p.color || '')) c.style.setProperty('--c', p.color);
+      c.appendChild(el('div', 'd', p.data || p.name || ('فئة ' + money(p.price))));
+      if (p.validity) c.appendChild(el('div', 'v', p.validity));
+      const pr = el('div', 'p', money(p.price) + ' ');
+      pr.appendChild(el('small', '', 'ريال'));
+      c.appendChild(pr);
+      return c;
+    }));
+  }
+  function renderAreas(list) {
+    const box = $('areaList');
+    if (!list.length) { box.replaceChildren(el('span', 'muted', 'راسلنا ونقولك لو فيه تغطية عندك.')); return; }
+    box.replaceChildren(...list.map((a) => el('span', 'chip', a)));
+  }
+  let shops = [];
+  function renderShops() {
+    const box = $('shopList');
+    const q = $('shopQ').value.trim();
+    const list = q ? shops.filter((s) => (s.name + ' ' + (s.area || '')).includes(q)) : shops;
+    if (!shops.length) { box.replaceChildren(el('span', 'muted', 'راسلنا على الواتساب ونقولك أقرب محل لك.')); return; }
+    if (!list.length) { box.replaceChildren(el('span', 'muted', 'ما لقينا محل بهالاسم.')); return; }
+    box.replaceChildren(...list.map((s) => {
+      const row = el('div', 'shop');
+      const i = el('div', 'i');
+      i.appendChild(el('b', '', s.name));
+      if (s.area) i.appendChild(el('div', 'a', s.area));
+      row.appendChild(i);
+      const acts = el('div', 'acts');
+      if (s.map && /^https:\/\//.test(s.map)) acts.appendChild(icon('map', s.map, 'المكان على الخريطة'));
+      const w = waNum(s.phone);
+      if (w) acts.appendChild(icon('wa', 'https://wa.me/' + w, 'واتساب المحل'));
+      if (s.phone) acts.appendChild(icon('call', 'tel:' + String(s.phone).replace(/[^0-9+]/g, ''), 'اتصال بالمحل'));
+      row.appendChild(acts);
+      return row;
+    }));
+  }
+  $('shopQ').addEventListener('input', renderShops);
+
+  (async () => {
+    try {
+      const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/site_info', {
+        method: 'POST',
+        headers: { 'apikey': ANON_KEY, 'Authorization': 'Bearer ' + ANON_KEY, 'Content-Type': 'application/json' },
+        body: '{}',
+      });
+      if (!r.ok) throw new Error(r.status);
+      const s = await r.json();
+      renderPackages(s.packages || []);
+      renderAreas(s.areas || []);
+      shops = s.shops || [];
+      $('shopQ').hidden = shops.length < 6;
+      renderShops();
+    } catch (e) {
+      const msg = 'ما قدرنا نجيب البيانات الحين: حدّث الصفحة، أو راسلنا على الواتساب.';
+      $('pkgs').replaceChildren(el('span', 'muted', msg));
+      $('areaList').replaceChildren();
+      $('shopList').replaceChildren();
+    }
+  })();
+</script>
+</body>
+</html>
