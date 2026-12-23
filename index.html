@@ -478,6 +478,11 @@
     if (!fromBack && history.state && history.state.wc) history.back();
   }
   document.querySelectorAll('[data-chat]').forEach((b) => b.addEventListener('click', openChat));
+  // www.yousefnet.com/#chat (زر «راسلنا» في صفحة حالة الشبكة): المحادثة تنفتح على طول
+  if (location.hash === '#chat') {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    openChat();
+  }
   $('wcX').addEventListener('click', () => closeChat(false));
   addEventListener('popstate', () => closeChat(true));
   addEventListener('keydown', (e) => { if (e.key === 'Escape') closeChat(false); });
