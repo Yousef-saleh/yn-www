@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>يوسف نت · إنترنت لاسلكي</title>
-<meta name="description" content="شبكة يوسف نت: باقات الإنترنت وأسعارها، المناطق اللي فيها تغطية، ووين تشتري كرت.">
+<meta name="description" content="شبكة يوسف نت: باقات الإنترنت وأسعارها، وين تشتري كرت، وكيف تدخل.">
 <meta name="theme-color" content="#073449">
 <meta property="og:title" content="يوسف نت">
-<meta property="og:description" content="باقات الإنترنت وأسعارها، والمناطق اللي فيها تغطية، ووين تشتري كرت.">
-<!-- معاينة الرابط في الواتساب وغيره: الصورة 1200×630 (og.jpg، تنعاد من scratchpad/og/og.js) -->
+<meta property="og:description" content="باقات الإنترنت وأسعارها، وين تشتري كرت، وكيف تدخل.">
+<!-- معاينة الرابط في الواتساب وغيره: الصورة 1200×630 (og.jpg من tools/og.js) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.yousefnet.com/">
 <meta property="og:site_name" content="يوسف نت">
@@ -19,13 +19,19 @@
 <meta property="og:image:alt" content="يوسف نت: إنترنت لاسلكي سريع في منطقتك">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.yousefnet.com/">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- لقوقل: اسم الشبكة وشعارها وإيميلها -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "يوسف نت", "alternateName": "Yousef Net", "url": "https://www.yousefnet.com/", "logo": "https://www.yousefnet.com/og.jpg", "description": "شبكة إنترنت لاسلكي: باقات الإنترنت وأسعارها، والمناطق اللي فيها تغطية، ووين تشتري كرت.", "email": "support@yousefnet.com"}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "يوسف نت", "alternateName": "Yousef Net", "url": "https://www.yousefnet.com/", "logo": "https://www.yousefnet.com/icon-192.png", "description": "شبكة إنترنت لاسلكي: باقات الإنترنت وأسعارها، وين تشتري كرت، وكيف تدخل.", "email": "support@yousefnet.com"}</script>
+<link rel="preload" href="fonts/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* الخط من هنا مو من قوقل: الصفحات تنفتح قبل الدخول بكرت، وقوقل مقفول وقتها (الشبكة تسمح بمواقعنا بس) */
+  @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 400; font-display: swap; src: url(fonts/IBMPlexSansArabic-Regular.woff2) format("woff2"); }
+  @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 700; font-display: swap; src: url(fonts/IBMPlexSansArabic-Bold.woff2) format("woff2"); }
+</style>
 <style>
   /* موقع الشبكة (update_v127): الباقات والمناطق والمحلات من site_info()، والباقي ثابت */
-  :root { --navy: #073449; --sky: #5BC2EE; --bg: #F4F8FA; --card: #fff; --ink: #10222C; --muted: #5E7480; --line: #E2EBF0; }
+  :root { --navy: #073449; --sky: #5BC2EE; --bg: #F4F8FA; --card: #fff; --ink: #10222C; --muted: #5E7480; --line: #E2EBF0; --tint: #E1F3FC; }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #08202C; --card: #0E2C3B; --ink: #EAF4F8; --muted: #9DB6C2; --line: #1C3E4F; }
   }
@@ -33,58 +39,138 @@
   html { scroll-behavior: smooth; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; line-height: 1.7; }
   a { color: inherit; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
-  header.hero { background: linear-gradient(160deg, #073449 0%, #0B4D6B 60%, #12698F 100%); color: #fff; padding: 34px 0 40px; }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .brand .lg { width: 48px; height: 48px; border-radius: 14px; background: rgba(255,255,255,.12); display: grid; place-items: center; }
-  .brand .lg svg { width: 30px; height: 30px; }
-  .brand b { font-size: 24px; }
-  .hero h1 { font-size: 30px; line-height: 1.4; margin: 22px 0 8px; }
-  .hero p { color: #C9E6F5; margin: 0 0 20px; font-size: 16px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+  /* الرأس */
+  header.hero { position: relative; overflow: hidden; color: #fff; padding: 20px 0 58px;
+                background: linear-gradient(150deg, #052A3C 0%, #0A4A67 58%, #1580A8 100%); }
+  .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.07); pointer-events: none; }
+  .hero::before { width: 620px; height: 620px; left: -230px; top: -250px; box-shadow: 0 0 0 70px rgba(255,255,255,.022), 0 0 0 140px rgba(255,255,255,.018); }
+  .hero::after { width: 340px; height: 340px; right: -190px; bottom: -210px; }
+  .hero .wrap { position: relative; z-index: 1; }
+  .brand { display: flex; align-items: center; gap: 12px; min-height: 46px; }
+  .brand img { width: 46px; height: 46px; border-radius: 13px; display: block; }
+  .brand b { flex: 1; font-size: 21px; }
+  /* حالة الشبكة الآن (net_status): تطلع لما توصل بس */
+  .live { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+          background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); white-space: nowrap; }
+  .live i { width: 9px; height: 9px; border-radius: 50%; background: #34D399; box-shadow: 0 0 0 4px rgba(52,211,153,.25); }
+  .live.warn i { background: #FBBF24; box-shadow: 0 0 0 4px rgba(251,191,36,.25); }
+  .live.bad { background: rgba(220,60,40,.35); } .live.bad i { background: #FF7A66; box-shadow: 0 0 0 4px rgba(255,122,102,.3); }
+  .hr { display: grid; gap: 26px; }
+  .hero h1 { font-size: clamp(29px, 7.6vw, 44px); line-height: 1.32; margin: 26px 0 10px; letter-spacing: -.2px; }
+  .hero h1 em { font-style: normal; color: #7DD3F7; }
+  .hero p { color: #C9E6F5; margin: 0 0 20px; font-size: 16.5px; max-width: 30em; }
   .btns { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; border-radius: 12px;
-         padding: 11px 16px; background: #fff; color: var(--navy); }
-  .btn.ghost { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.3); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; border-radius: 14px;
+         padding: 13px 20px; background: #fff; color: var(--navy); }
+  .btn svg { width: 20px; height: 20px; fill: currentColor; }
   .btn.wa { background: #25D366; color: #fff; }
-  nav.tabs { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 0; margin: 20px 0 0; font-size: 14px; color: #D6EDF8; min-height: 24px; }
+  .facts li { display: flex; align-items: center; gap: 6px; }
+  .facts svg { width: 17px; height: 17px; fill: #34D399; }
+  /* كرت للعرض (في الكمبيوتر بس)، بيانات أكثر باقة تنباع */
+  .demo { display: none; }
+  .tk { position: relative; background: #fff; color: #10222C; border-radius: 20px; box-shadow: 0 24px 60px rgba(0,0,0,.35); overflow: hidden; }
+  .tk .hd { background: linear-gradient(120deg, #073449, #0E6488); color: #fff; padding: 14px 16px; display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  .tk .hd img { width: 34px; height: 34px; border-radius: 9px; }
+  .tk .hd span { margin-inline-start: auto; background: var(--sky); color: #073449; border-radius: 999px; padding: 2px 12px; font-size: 14px; }
+  .tk .bd { padding: 16px; text-align: center; border-top: 2px dashed #D3E0E7; position: relative; }
+  .tk .bd::before, .tk .bd::after { content: ""; position: absolute; top: -12px; width: 22px; height: 22px; border-radius: 50%; background: #0B4C69; }
+  .tk .bd::before { right: -12px; } .tk .bd::after { left: -12px; }
+  .tk .no { direction: ltr; font-size: 30px; font-weight: 700; letter-spacing: 3px; }
+  .tk small { color: #5E7480; }
+
+  /* الأقسام */
+  nav.tabs { position: sticky; top: 0; z-index: 5; background: var(--bg); box-shadow: 0 1px 0 var(--line); }
   nav.tabs .wrap { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
-  nav.tabs a { white-space: nowrap; text-decoration: none; color: var(--muted); font-weight: 600; padding: 12px 10px; }
-  section { padding: 26px 0 6px; }
-  h2 { font-size: 22px; margin: 0 0 4px; }
+  nav.tabs .wrap::-webkit-scrollbar { display: none; }
+  nav.tabs a { white-space: nowrap; text-decoration: none; color: var(--muted); font-weight: 600; font-size: 15px; padding: 14px 11px; }
+  nav.tabs a.on { color: var(--ink); box-shadow: inset 0 -3px 0 var(--sky); }
+  section { padding: 34px 0 4px; scroll-margin-top: 36px; }
+  h2 { font-size: 23px; margin: 0 0 4px; letter-spacing: -.1px; }
   .sub { color: var(--muted); margin: 0 0 14px; font-size: 14px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 12px; }
-  .pkg { background: var(--card); border-radius: 16px; padding: 16px 14px; box-shadow: 0 2px 10px rgba(7,52,73,.07);
-         border-top: 5px solid var(--c, var(--sky)); text-align: center; }
-  .pkg .d { font-size: 22px; font-weight: 700; overflow-wrap: anywhere; }
-  .pkg .v { color: var(--muted); font-size: 14px; }
-  .pkg .p { margin-top: 8px; font-size: 20px; font-weight: 700; color: var(--c, var(--navy)); }
-  @media (prefers-color-scheme: dark) { .pkg .p { color: var(--sky); } }
-  .pkg .p small { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .ltr { direction: ltr; unicode-bidi: isolate; font-weight: 700; }
+  .muted { color: var(--muted); }
+
+  /* الباقات: السعر هو الأوضح، ولون الفئة شريط فوق بكتابة تنقرا عليه */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .grid > .muted { grid-column: 1 / -1; }
+  .pkg { position: relative; background: var(--card); overflow: hidden; border: 1px solid var(--line); border-radius: 18px; text-align: center;
+         box-shadow: 0 6px 20px rgba(7,52,73,.07); transition: transform .15s, box-shadow .15s; }
+  .pkg .d { background: var(--c, var(--navy)); color: var(--on, #fff); font-size: 19px; font-weight: 700; padding: 10px 8px; overflow-wrap: anywhere; }
+  .pkg .p { margin: 14px 0 0; font-size: 31px; font-weight: 700; line-height: 1.1; }
+  .pkg .p small { font-size: 14px; font-weight: 600; color: var(--muted); }
+  .pkg .v { color: var(--muted); padding: 6px 8px 14px; font-size: 14px; display: flex; justify-content: center; align-items: center; gap: 5px; min-height: 44px; }
+  .pkg .v svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
+  .pkg.top { border: 2px solid #F59E0B; }
+  .pkg .bdg { display: block; width: max-content; max-width: 92%; margin: -11px auto -4px; position: relative; background: #F59E0B; color: #3B2500;
+              font-size: 12px; font-weight: 700; padding: 1px 10px; border-radius: 999px; }
+  @media (hover: hover) { .pkg:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(7,52,73,.14); } }
+  /* عدد فردي في الجوال: الأخيرة بعرض السطر بدل فراغ جنبها */
+  @media (max-width: 639px) { .pkg:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+  /* الخطوات */
+  ol.steps { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 10px; }
+  ol.steps li { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; }
+  ol.steps li::before { content: counter(s); flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--tint); color: #073449; font-size: 17px;
+                        display: grid; place-items: center; font-weight: 700; }
+
+  /* التغطية */
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-weight: 600; }
-  .shop { background: var(--card); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; box-shadow: 0 2px 10px rgba(7,52,73,.07);
-          display: flex; align-items: center; gap: 12px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-weight: 600; overflow-wrap: anywhere; }
+  .chip svg { width: 16px; height: 16px; fill: #0E8FC4; flex-shrink: 0; }
+  /* النماذج مقفولة لين يضغط */
+  details.ask { margin-top: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; scroll-margin-top: 66px; }
+  details.ask summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 16px; font-weight: 700; }
+  details.ask summary::-webkit-details-marker { display: none; }
+  details.ask .bi { width: 42px; height: 42px; flex: none; border-radius: 13px; background: var(--tint); display: grid; place-items: center; }
+  details.ask .bi svg { width: 22px; height: 22px; fill: #0A5F85; }
+  details.ask .tx { flex: 1; min-width: 0; line-height: 1.5; } details.ask small { display: block; font-weight: 400; color: var(--muted); }
+  details.ask summary::after { content: "‹"; font-size: 26px; line-height: 1; color: var(--muted); transition: transform .15s; }
+  details.ask[open] summary::after { transform: rotate(-90deg); }
+  #sell details.ask { background: linear-gradient(120deg, #073449, #0E6488); color: #fff; border: 0; }
+  #sell details.ask small, #sell details.ask summary::after { color: #C9E6F5; }
+  #sell details.ask .bi { background: rgba(255,255,255,.14); } #sell details.ask .bi svg { fill: #fff; }
+
+  /* المحلات */
+  .filter { width: 100%; font: inherit; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink); margin-bottom: 12px; }
+  #shopList { display: grid; gap: 10px; }
+  .shop { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .shop .l { width: 42px; height: 42px; flex: none; border-radius: 13px; background: var(--tint); color: #073449; font-weight: 700; display: grid; place-items: center; font-size: 18px; }
   .shop .i { flex: 1; min-width: 0; }
-  .shop b { display: block; font-size: 17px; overflow-wrap: anywhere; }
+  .shop b { display: block; font-size: 17px; line-height: 1.5; overflow-wrap: anywhere; }
   .shop .a { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
   .shop .acts { display: flex; gap: 6px; flex-shrink: 0; }
-  .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--bg); border: 1px solid var(--line); text-decoration: none; }
+  .ic { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); border: 1px solid var(--line); text-decoration: none; }
   .ic svg { width: 20px; height: 20px; fill: var(--navy); }
   @media (prefers-color-scheme: dark) { .ic svg { fill: var(--sky); } }
   .ic.wa svg { fill: #25D366; }
-  .filter { width: 100%; font: inherit; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); margin-bottom: 12px; }
-  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 10px; }
-  ol.steps li { counter-increment: s; background: var(--card); border-radius: 14px; padding: 12px 14px 12px 14px; display: flex; gap: 12px; align-items: flex-start; }
-  ol.steps li::before { content: counter(s); flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #fff;
-                        display: grid; place-items: center; font-weight: 700; }
-  .ltr { direction: ltr; unicode-bidi: isolate; font-weight: 700; }
-  .muted { color: var(--muted); }
+  @media (max-width: 359px) { .shop { flex-wrap: wrap; } .shop .acts { width: 100%; justify-content: flex-end; } }
+
+  /* التواصل */
+  .ct { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  .ct > * { font: inherit; text-align: start; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; cursor: pointer; display: block; }
+  .ct svg { width: 26px; height: 26px; display: block; margin-bottom: 8px; } .ct b { display: block; } .ct small { display: block; color: var(--muted); font-size: 13px; line-height: 1.5; }
+
   .sk { background: linear-gradient(90deg, var(--line) 25%, var(--card) 50%, var(--line) 75%); background-size: 200% 100%;
-        animation: sk 1.2s infinite; border-radius: 14px; height: 110px; }
+        animation: sk 1.2s infinite; border-radius: 18px; height: 132px; }
   @keyframes sk { to { background-position: -200% 0; } }
-  @media (prefers-reduced-motion: reduce) { .sk { animation: none; } html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { .sk { animation: none; } html { scroll-behavior: auto; } .pkg { transition: none; } }
   footer { margin-top: 30px; padding: 22px 0 90px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
   footer .links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 8px; }
+
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 860px) {
+    .hr { grid-template-columns: 1.15fr .85fr; align-items: center; }
+    header.hero { padding: 26px 0 84px; }
+    .demo { display: block; justify-self: center; transform: rotate(-5deg); width: 330px; }
+    .grid { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    ol.steps { grid-template-columns: repeat(4, 1fr); }
+    ol.steps li { flex-direction: column; align-items: flex-start; padding: 18px; }
+    #shopList { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .ct { grid-template-columns: repeat(4, 1fr); }
+  }
 
   /* «راسلنا» (web_chat_send / web_chat_poll): نص بس، المحادثة توصل «رسائل الزبائن» في التطبيق */
   .fab { position: fixed; left: 16px; bottom: 16px; z-index: 20; display: flex; align-items: center; gap: 8px; border: 0; cursor: pointer;
@@ -114,7 +200,11 @@
   #wc .m.del { font-style: italic; color: #667781; }
   #wc .m img { display: block; max-width: 100%; max-height: 300px; border-radius: 8px; margin-bottom: 4px; }
   #wc .m audio { width: 230px; max-width: 100%; }
+  #wc .m.pend { opacity: .75; }
   #wc .m.pend .tm::after { content: ' 🕒'; }
+  #wc .nosent { color: #C0392B; font-size: 12.5px; font-weight: 700; margin-top: 3px; }
+  #wc .nosent button { font: inherit; color: inherit; background: none; border: 1px solid currentColor; border-radius: 999px; padding: 1px 10px; margin-inline-start: 6px; cursor: pointer; }
+  @media (prefers-color-scheme: dark) { #wc .nosent { color: #FF8A80; } }
   #wc .nt { align-self: center; background: #FFF3C4; color: #54430A; font-size: 13px; border-radius: 8px; padding: 4px 10px; text-align: center; }
   #wc .who { background: var(--card); color: var(--ink); padding: 12px; display: grid; gap: 8px; border-top: 1px solid var(--line); }
   #wc .who input, #wc .bar textarea { font: inherit; border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; background: var(--bg); color: var(--ink); width: 100%; }
@@ -124,8 +214,13 @@
   #wc .snd { width: 42px; height: 42px; border-radius: 50%; border: 0; background: #00A884; display: grid; place-items: center; cursor: pointer; flex-shrink: 0; }
   #wc .snd svg { width: 20px; height: 20px; fill: #fff; transform: scaleX(-1); }
   #wc .snd:disabled { opacity: .5; }
-  /* «تبي تبيع كروتنا؟» → site_shop_request */
-  form.sell { background: var(--card); border-radius: 16px; padding: 16px; display: grid; gap: 10px; box-shadow: 0 2px 10px rgba(7,52,73,.07); max-width: 520px; }
+  /* نموذج التغطية والمحل (site_coverage_request / site_shop_request) */
+  form.sell { background: var(--card); color: var(--ink); padding: 0 16px 16px; display: grid; gap: 10px; }
+  #sell form.sell { padding-top: 16px; }
+  form.sell .btn { justify-content: center; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+  form.sell .line { border: 1px solid var(--line); font-weight: 600; background: var(--bg); color: var(--ink); }
+  form.sell .go { background: var(--navy); color: #fff; }
+  @media (prefers-color-scheme: dark) { form.sell .go { background: #1580A8; } }
   form.sell label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
   form.sell input, form.sell textarea { font: inherit; font-weight: 400; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); width: 100%; }
   form.sell input[dir=ltr] { text-align: right; }
@@ -133,31 +228,41 @@
   .sMsg.ok { color: #0B7A4B; font-weight: 700; } .sMsg.err { color: #C0392B; }
   @media (prefers-color-scheme: dark) { .sMsg.ok { color: #5BD69A; } .sMsg.err { color: #FF8A80; } }
   [hidden] { display: none !important; }
+  .blk .fab, .blk #wc, .blk [data-chat], .blk details.ask { display: none !important; }
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="wrap">
-    <div class="brand">
-      <span class="lg"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 21a1.6 1.6 0 1 0 0-3.2A1.6 1.6 0 0 0 12 21zm-4.2-4.6 1.4 1.4a4 4 0 0 1 5.6 0l1.4-1.4a6 6 0 0 0-8.4 0zM5 13.6 6.4 15a8 8 0 0 1 11.2 0l1.4-1.4a10 10 0 0 0-14 0zm-2.8-2.8 1.4 1.4a12 12 0 0 1 16.8 0l1.4-1.4a14 14 0 0 0-19.6 0z"/></svg></span>
-      <b>يوسف نت</b>
+<header class="hero"><div class="wrap">
+  <div class="brand">
+    <img src="logo.png" alt="" width="46" height="46"><b>يوسف نت</b>
+    <a class="live" id="live" href="https://card.yousefnet.com/status.html" hidden><i></i><span></span></a>
+  </div>
+  <div class="hr">
+    <div>
+      <h1>إنترنت لاسلكي <em>سريع</em><br>في منطقتك</h1>
+      <p>اشترِ كرت من أقرب محل، اتصل بشبكة يوسف نت، واكتب رقم الكرت. بس كذا.</p>
+      <div class="btns">
+        <a class="btn" href="#packages">الباقات والأسعار</a>
+        <a class="btn wa" href="https://wa.yousefnet.com" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.9-4.2-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg> واتساب</a>
+      </div>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> بدون اشتراك شهري</li>
+        <li id="fromP" hidden><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> <span>الكروت من <b></b> ريال</span></li>
+      </ul>
     </div>
-    <h1>إنترنت لاسلكي سريع في منطقتك</h1>
-    <p>اشترِ كرت من أقرب محل، اتصل بشبكة يوسف نت، واكتب رقم الكرت. بس كذا.</p>
-    <div class="btns">
-      <a class="btn" href="#packages">الباقات والأسعار</a>
-      <a class="btn wa" href="https://wa.yousefnet.com" rel="noopener">واتساب</a>
-      <a class="btn ghost" href="https://news.yousefnet.com/news.html">العروض والسحوبات</a>
+    <div class="demo" id="demo" aria-hidden="true" hidden>
+      <div class="tk"><div class="hd"><img src="logo.png" alt=""> يوسف نت <span></span></div>
+        <div class="bd"><small>رقم الكرت</small><div class="no">10•• ••••</div><small id="demoV"></small></div></div>
     </div>
   </div>
-</header>
+</div></header>
 
 <nav class="tabs" aria-label="أقسام الصفحة">
   <div class="wrap">
-    <a href="#packages">الباقات</a>
+    <a href="#packages" class="on">الباقات</a>
+    <a href="#how">كيف أدخل</a>
     <a href="#areas">التغطية</a>
     <a href="#shops">وين أشتري كرت</a>
-    <a href="#how">كيف أدخل</a>
     <a href="#sell">بيع كروتنا</a>
     <a href="#contact">تواصل</a>
   </div>
@@ -170,21 +275,33 @@
     <div class="grid" id="pkgs"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
   </section>
 
+  <section id="how">
+    <h2>كيف أدخل النت</h2>
+    <ol class="steps">
+      <li><span>اشترِ كرت من أي محل في <a href="#shops">قائمة المحلات</a>.</span></li>
+      <li><span>من إعدادات الواي فاي في جوالك اتصل بشبكة يوسف نت.</span></li>
+      <li><span>تطلع لك صفحة الدخول لحالها (لو ما طلعت افتح <span class="ltr">yousefnet.com</span>).</span></li>
+      <li><span>اكتب رقم الكرت واضغط دخول، أو امسح الباركود اللي على الكرت.</span></li>
+    </ol>
+  </section>
+
   <section id="areas">
     <h2>المناطق اللي فيها تغطية</h2>
     <p class="sub">لو منطقتك مو هنا <a href="#want">اطلب التغطية لها</a>، يمكن واصلتك أو قريب نوصلك.</p>
     <div class="chips" id="areaList"><span class="muted">لحظة…</span></div>
-    <h3 id="want" style="margin:22px 0 4px;font-size:18px">منطقتك ما فيها تغطية؟</h3>
-    <p class="sub">اكتب منطقتك ورقمك، ولما توصل التغطية نرسل لك. كل ما زادت الطلبات من منطقة، كانت أقرب.</p>
-    <form class="sell" id="covF" novalidate>
-      <label>المنطقة أو الحارة<input id="cArea" maxlength="60" required></label>
-      <label>اسمك<input id="cName" maxlength="40" autocomplete="name"></label>
-      <label>رقم جوالك (واتساب)<input id="cPhone" maxlength="16" inputmode="tel" required autocomplete="tel" dir="ltr"></label>
-      <button type="button" class="btn" id="cLoc" style="justify-content:center;border:1px solid var(--line);font:inherit;font-weight:600;cursor:pointer;background:var(--bg);color:var(--ink)">📍 أضف موقعي (اختياري)</button>
-      <label>ملاحظة (اختياري)<textarea id="cNote" maxlength="300" rows="2" placeholder="مثلاً: جنب المدرسة، والبيوت عندنا كثير"></textarea></label>
-      <button type="submit" class="btn wa" id="cBtn" style="justify-content:center;border:0;font:inherit;font-weight:700;cursor:pointer;background:var(--navy)">اطلب التغطية</button>
-      <div class="sMsg" id="cMsg" role="status"></div>
-    </form>
+    <details class="ask" id="want">
+      <summary><span class="bi"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></span>
+        <div class="tx">منطقتك مو هنا؟ اطلب التغطية<small>كل ما زادت الطلبات من منطقة، كانت أقرب</small></div></summary>
+      <form class="sell" id="covF" novalidate>
+        <label>المنطقة أو الحارة<input id="cArea" maxlength="60" required></label>
+        <label>اسمك<input id="cName" maxlength="40" autocomplete="name"></label>
+        <label>رقم جوالك (واتساب)<input id="cPhone" maxlength="16" inputmode="tel" required autocomplete="tel" dir="ltr"></label>
+        <button type="button" class="btn line" id="cLoc">📍 أضف موقعي (اختياري)</button>
+        <label>ملاحظة (اختياري)<textarea id="cNote" maxlength="300" rows="2" placeholder="مثلاً: جنب المدرسة، والبيوت عندنا كثير"></textarea></label>
+        <button type="submit" class="btn go" id="cBtn">اطلب التغطية</button>
+        <div class="sMsg" id="cMsg" role="status"></div>
+      </form>
+    </details>
   </section>
 
   <section id="shops">
@@ -194,40 +311,31 @@
     <div id="shopList"><span class="muted">لحظة…</span></div>
   </section>
 
-  <section id="how">
-    <h2>كيف أدخل النت</h2>
-    <ol class="steps">
-      <li><span>اشترِ كرت من أي محل في القائمة فوق.</span></li>
-      <li><span>من إعدادات الواي فاي في جوالك اتصل بشبكة يوسف نت.</span></li>
-      <li><span>تطلع لك صفحة الدخول لحالها (لو ما طلعت افتح <span class="ltr">yousefnet.com</span>).</span></li>
-      <li><span>اكتب رقم الكرت واضغط دخول، أو امسح الباركود اللي على الكرت.</span></li>
-    </ol>
-  </section>
-
   <section id="sell">
-    <h2>تبي تبيع كروتنا في محلك؟</h2>
-    <p class="sub">اكتب بيانات محلك ونتواصل معك.</p>
-    <form class="sell" id="sellF" novalidate>
-      <label>اسم المحل<input id="sShop" maxlength="60" required autocomplete="organization"></label>
-      <label>اسمك<input id="sOwner" maxlength="40" autocomplete="name"></label>
-      <label>المنطقة أو الحارة<input id="sArea" maxlength="60"></label>
-      <label>رقم جوالك (واتساب)<input id="sPhone" maxlength="16" inputmode="tel" required autocomplete="tel" dir="ltr"></label>
-      <label>ملاحظة (اختياري)<textarea id="sNote" maxlength="300" rows="2"></textarea></label>
-      <button type="submit" class="btn wa" id="sBtn" style="justify-content:center;border:0;font:inherit;font-weight:700;cursor:pointer;background:var(--navy)">إرسال الطلب</button>
-      <div class="sMsg" id="sMsg" role="status"></div>
-    </form>
+    <details class="ask">
+      <summary><span class="bi"><svg viewBox="0 0 24 24"><path d="M21.9 8.89l-1.05-4.37c-.22-.9-1-1.52-1.91-1.52H5.05c-.9 0-1.69.63-1.9 1.52L2.1 8.89c-.24 1.02-.02 2.06.62 2.88.08.11.19.19.28.29V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6.94c.09-.09.2-.18.28-.28.64-.82.87-1.87.62-2.89zM5 19v-6.03c.08.01.15.03.23.03.87 0 1.66-.36 2.24-.95.6.6 1.4.95 2.31.95.87 0 1.65-.36 2.23-.93.59.57 1.39.93 2.29.93.84 0 1.64-.35 2.24-.95.58.59 1.37.95 2.24.95.08 0 .15-.02.23-.03V19H5z"/></svg></span>
+        <div class="tx">عندك محل؟ بع كروت يوسف نت<small>اكتب بيانات محلك ونتواصل معك</small></div></summary>
+      <form class="sell" id="sellF" novalidate>
+        <label>اسم المحل<input id="sShop" maxlength="60" required autocomplete="organization"></label>
+        <label>اسمك<input id="sOwner" maxlength="40" autocomplete="name"></label>
+        <label>المنطقة أو الحارة<input id="sArea" maxlength="60"></label>
+        <label>رقم جوالك (واتساب)<input id="sPhone" maxlength="16" inputmode="tel" required autocomplete="tel" dir="ltr"></label>
+        <label>ملاحظة (اختياري)<textarea id="sNote" maxlength="300" rows="2"></textarea></label>
+        <button type="submit" class="btn go" id="sBtn">إرسال الطلب</button>
+        <div class="sMsg" id="sMsg" role="status"></div>
+      </form>
+    </details>
   </section>
 
   <section id="contact">
     <h2>تواصل معنا</h2>
-    <div class="btns" style="margin-top:6px">
-      <button type="button" class="btn wa" data-chat style="border:0;font:inherit;font-weight:700;cursor:pointer;background:#00A884">💬 راسلنا هنا</button>
-      <a class="btn wa" href="https://wa.yousefnet.com" rel="noopener">واتساب</a>
-      <a class="btn" style="background:var(--card);color:var(--ink);border:1px solid var(--line)" href="https://news.yousefnet.com/news.html">قناة يوسف نت</a>
-      <a class="btn" style="background:var(--card);color:var(--ink);border:1px solid var(--line)" href="https://card.yousefnet.com/status.html">حالة الشبكة الحين</a>
+    <div class="ct">
+      <button type="button" data-chat><svg viewBox="0 0 24 24" fill="#00A884"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg><b>راسلنا هنا</b><small>نرد عليك في نفس الصفحة</small></button>
+      <a href="https://wa.yousefnet.com" rel="noopener"><svg viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.9-4.2-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg><b>واتساب</b><small>للأسئلة والطلبات</small></a>
+      <a href="https://news.yousefnet.com/news.html"><svg viewBox="0 0 24 24" fill="#F97316"><path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"/></svg><b>قناة يوسف نت</b><small>العروض والسحوبات</small></a>
+      <a href="https://card.yousefnet.com/status.html"><svg viewBox="0 0 24 24" fill="#0E8FC4"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg><b>حالة الشبكة</b><small>فيه عطل؟ شيّك هنا</small></a>
     </div>
-    <p class="sub" style="margin-top:12px">الإيميل: <a class="ltr" href="mailto:support@yousefnet.com">support@yousefnet.com</a></p>
-    <p class="sub">عندك محل وتبي تبيع كروتنا؟ <a href="#sell">سجّل طلبك هنا</a>.</p>
+    <p class="sub">الإيميل: <a class="ltr" href="mailto:support@yousefnet.com">support@yousefnet.com</a></p>
   </section>
 </main>
 
@@ -239,6 +347,7 @@
       <a href="https://card.yousefnet.com/shops.html">دليل أصحاب المحلات</a>
     </div>
     <div>© <span id="yr"></span> يوسف نت</div>
+    <div style="font-size:12px;opacity:.75;margin-top:6px">نسجّل معلومات بسيطة عن الزيارة (نوع الجهاز، عنوان النت، والأقسام المفتوحة) لخدمتك ومنع الإزعاج، وتنحذف بعد مدة.</div>
   </div>
 </footer>
 
@@ -286,6 +395,7 @@
     return d.length >= 10 ? d : null;
   }
   const ICONS = {
+    clock: 'M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z',
     map: 'M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z',
     call: 'M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z',
     wa: 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.9-4.2-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z',
@@ -294,29 +404,58 @@
     const a = el('a', 'ic' + (kind === 'wa' ? ' wa' : ''));
     a.href = href; a.setAttribute('aria-label', label); a.rel = 'noopener';
     if (kind !== 'call') a.target = '_blank';
-    a.innerHTML = '<svg viewBox="0 0 24 24"><path d="' + ICONS[kind] + '"/></svg>';
+    a.appendChild(svg(ICONS[kind]));
     return a;
   }
 
+  function svg(path) {
+    const e = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), q = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    e.setAttribute('viewBox', '0 0 24 24'); q.setAttribute('d', path); e.appendChild(q);
+    return e;
+  }
+  // الكتابة على لون الفئة: كحلي على الفاتح وأبيض على الغامق (سطوع WCAG)
+  function onColor(hex) {
+    const f = (i) => { const v = parseInt(hex.substr(i, 2), 16) / 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; };
+    return .2126 * f(1) + .7152 * f(3) + .0722 * f(5) > .24 ? '#073449' : '#fff';
+  }
+  const pkgName = (p) => p.data || p.name || ('فئة ' + money(p.price));
   function renderPackages(list) {
     const box = $('pkgs');
     if (!list.length) { box.replaceChildren(el('span', 'muted', 'راسلنا على الواتساب نعطيك الباقات.')); return; }
     box.replaceChildren(...list.map((p) => {
-      const c = el('div', 'pkg');
-      if (/^#[0-9a-fA-F]{6}$/.test(p.color || '')) c.style.setProperty('--c', p.color);
-      c.appendChild(el('div', 'd', p.data || p.name || ('فئة ' + money(p.price))));
-      if (p.validity) c.appendChild(el('div', 'v', p.validity));
+      const c = el('div', 'pkg' + (p.top ? ' top' : ''));
+      const color = /^#[0-9a-fA-F]{6}$/.test(p.color || '') ? p.color : '#073449';
+      c.style.setProperty('--c', color); c.style.setProperty('--on', onColor(color));
+      c.appendChild(el('div', 'd', pkgName(p)));
+      if (p.top) c.appendChild(el('span', 'bdg', 'الأكثر طلب')); // أكثر فئة انباعت آخر 30 يوم (update_v130)
       const pr = el('div', 'p', money(p.price) + ' ');
       pr.appendChild(el('small', '', 'ريال'));
       c.appendChild(pr);
+      const v = el('div', 'v');
+      if (p.validity) v.append(svg(ICONS.clock), p.validity);
+      c.appendChild(v);
       return c;
     }));
+    // الرأس: أقل سعر، وكرت العرض ببيانات أكثر باقة تنباع (وإلا اللي بالنص)
+    const prices = list.map((p) => Number(p.price)).filter((n) => n > 0);
+    if (prices.length) { $('fromP').querySelector('b').textContent = money(Math.min(...prices)); $('fromP').hidden = false; }
+    const d = list.find((p) => p.top) || list[Math.floor((list.length - 1) / 2)];
+    $('demo').querySelector('.hd span').textContent = pkgName(d);
+    $('demoV').textContent = (d.validity ? 'المدة ' + d.validity + ' · ' : '') + money(d.price) + ' ريال';
+    $('demo').hidden = false;
   }
   function renderAreas(list) {
     const box = $('areaList');
     if (!list.length) { box.replaceChildren(el('span', 'muted', 'اكتب منطقتك تحت ونقولك لو فيه تغطية عندك.')); return; }
-    box.replaceChildren(...list.map((a) => el('span', 'chip', a)));
+    box.replaceChildren(...list.map((a) => { const c = el('span', 'chip'); c.append(svg(ICONS.map), a); return c; }));
   }
+  // أقسام يقفلها المدير من التطبيق (site_sections): تختفي من الصفحة والشريط. آخر حالة محفوظة عشان ما تطلع لحظة ثم تختفي
+  function setClosed(list) {
+    ['areas', 'sell'].forEach((k) => {
+      $(k).hidden = document.querySelector('nav.tabs a[href="#' + k + '"]').hidden = list.includes(k);
+    });
+  }
+  try { setClosed(JSON.parse(localStorage.getItem('yn-web-closed')) || []); } catch (e) {}
   let shops = [];
   function renderShops() {
     const box = $('shopList');
@@ -326,6 +465,9 @@
     if (!list.length) { box.replaceChildren(el('span', 'muted', 'ما لقينا محل بهالاسم.')); return; }
     box.replaceChildren(...list.map((s) => {
       const row = el('div', 'shop');
+      // أول حرف من الاسم نفسه (بدون «بقالة» و«الـ»)
+      const l = el('span', 'l', s.name.replace(/^(بقالة|محلات|محل|مؤسسة|مكتبة|سوبرماركت|اتصالات)\s+/, '').replace(/^ال(?=\S{2})/, '').charAt(0));
+      l.setAttribute('aria-hidden', 'true'); row.appendChild(l);
       const i = el('div', 'i');
       i.appendChild(el('b', '', s.name));
       if (s.area) i.appendChild(el('div', 'a', s.area));
@@ -350,21 +492,101 @@
       });
       if (!r.ok) throw new Error(r.status);
       const s = await r.json();
+      const closed = s.closed || [];
+      setClosed(closed);
+      try { localStorage.setItem('yn-web-closed', JSON.stringify(closed)); } catch (e) {}
       renderPackages(s.packages || []);
       renderAreas(s.areas || []);
       shops = s.shops || [];
       $('shopQ').hidden = shops.length < 6;
       renderShops();
     } catch (e) {
-      const msg = 'ما قدرنا نجيب البيانات الحين: حدّث الصفحة، أو راسلنا على الواتساب.';
+      const msg = 'ما قدرنا نجيب البيانات الآن: حدّث الصفحة، أو راسلنا على الواتساب.';
       $('pkgs').replaceChildren(el('span', 'muted', msg));
       $('areaList').replaceChildren();
       $('shopList').replaceChildren();
     }
   })();
 
+  // حالة الشبكة فوق (نفس حساب card_page/status.html): لو ما وصلت ما يطلع شي
+  (async () => {
+    try {
+      const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/net_status', {
+        method: 'POST',
+        headers: { 'apikey': ANON_KEY, 'Authorization': 'Bearer ' + ANON_KEY, 'Content-Type': 'application/json' },
+        body: '{}',
+      });
+      if (!r.ok) return;
+      const items = (await r.json()).items || [];
+      const net = items.some((i) => i.kind === 'net'), n = items.filter((i) => i.kind !== 'manual' && i.kind !== 'line' && i.kind !== 'net').length;
+      const a = $('live');
+      a.classList.add(net ? 'bad' : n ? 'warn' : 'ok');
+      a.querySelector('span').textContent = net ? 'النت مقطوع الآن' : n === 1 ? 'عطل في برج' : n === 2 ? 'عطل في برجين' : n ? 'عطل في ' + n + ' أبراج' : 'الشبكة شغّالة الآن';
+      a.hidden = false;
+    } catch (e) {}
+  })();
+
+  // رابط لنموذج مقفول (اطلب التغطية، بيع كروتنا) يفتحه
+  function openForm(hash) {
+    const d = hash === '#want' ? $('want') : hash === '#sell' ? $('sell').querySelector('details') : null;
+    if (d) d.open = true;
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) openForm(a.getAttribute('href'));
+  });
+  openForm(location.hash);
+
+  // القسم اللي قدامك يتلوّن في الشريط
+  (() => {
+    const box = document.querySelector('nav.tabs .wrap'), tabs = [...box.querySelectorAll('a')];
+    const secs = tabs.map((a) => $(a.getAttribute('href').slice(1)));
+    let cur = 0, tick = false;
+    const run = () => {
+      tick = false;
+      let n = 0;
+      secs.forEach((x, i) => { if (!x.hidden && x.getBoundingClientRect().top <= 140) n = i; });
+      // آخر الصفحة: الأقسام القصيرة ما توصل فوق
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) n = secs.length - 1;
+      if (n === cur) return;
+      tabs[cur].classList.remove('on'); tabs[n].classList.add('on'); cur = n;
+      const a = tabs[n].getBoundingClientRect(), b = box.getBoundingClientRect();
+      box.scrollLeft += a.left + a.width / 2 - (b.left + b.width / 2);
+    };
+    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(run); } }, { passive: true });
+  })();
+
   // ===== راسلنا =====
-  const W = { dev: null, rev: null, msgs: [], pend: [], notes: [], open: false, timer: null, seen: 0, busy: false };
+  const W = { dev: null, rev: null, msgs: [], loaded: false, notes: [], open: false, timer: null, seen: 0, busy: false, hist: false };
+  // طابور الإرسال: نفس الكود بالحرف في «راسلنا» (app/lib/hotspot_chat.dart) والقناة (test/chat_outbox_test.dart يقارنهم)
+function ynOutbox(h){
+var q=[],busy=false,tm=null,got={},WAIT=[3000,8000,15000],k;
+try{var old=JSON.parse(localStorage.getItem(h.key)||'[]');for(k=0;k<old.length;k++)if(new Date()-new Date(old[k].at)<864e5){old[k].st=2;old[k].tries=0;old[k].id=0;q.push(old[k]);}}catch(e){}
+function draw(){try{var a=[],i;for(i=0;i<q.length;i++)if(q[i].st!==1)a.push({text:q[i].text,reply:q[i].reply,more:q[i].more,at:q[i].at,after:q[i].after,no:q[i].no});
+if(a.length)localStorage.setItem(h.key,JSON.stringify(a));else localStorage.removeItem(h.key);}catch(e){}h.draw();}
+function top(){var x=0,a=h.msgs(),i;for(i=0;i<a.length;i++)if(a[i].id>x)x=a[i].id;return x;}
+function first(){for(var i=0;i<q.length;i++)if(q[i].st===0)return q[i];return null;}
+function has(o){for(var i=0;i<q.length;i++)if(q[i]===o)return true;return false;}
+function drop(o){for(var i=q.length-1;i>=0;i--)if(q[i]===o)q.splice(i,1);}
+function lose(){for(var i=0;i<q.length;i++)if(q[i].st===0)q[i].st=2;}
+function mark(o,id){got[id]=1;for(var i=q.length-1;i>=0&&q[i]!==o;i--)if(!(q[i].after>=id))q[i].after=id;}
+function settle(){var a=h.msgs(),mx=top(),i,j;for(i=0;i<q.length;i++){var o=q[i],hit=o.st===1&&mx>=o.id;
+for(j=0;j<a.length&&!hit&&o.st!==1&&o.after!==null;j++){var m=a[j];if(!m.admin&&!m.mk&&!m.deleted&&m.id>o.after&&!got[m.id]&&String(m.text).trim()===o.text){mark(o,m.id);hit=true;}}
+if(hit){q.splice(i,1);i--;}}}
+function miss(o){o.tries++;if(o.tries>WAIT.length){lose();h.lost();}else{clearTimeout(tm);tm=setTimeout(next,WAIT[o.tries-1]);}draw();}
+function go(o){if(!has(o)){busy=false;draw();next();return;}
+h.send(o,function(r,net){busy=false;if(!has(o)){next();return;}
+if(r&&r.ok){o.st=1;o.id=r.id;mark(o,r.id);draw();h.sent(r);next();return;}
+if(net){miss(o);return;}
+o.st=2;o.no=true;if(h.refused(r,o))lose();draw();next();});}
+function next(){if(busy)return;var o=first();if(!o)return;clearTimeout(tm);busy=true;
+if(!o.tries&&o.after!==null){go(o);return;}
+h.fresh(function(ok){if(!ok){busy=false;if(has(o))miss(o);else next();return;}settle();go(o);});}
+return{items:function(){return q;},
+push:function(t,reply,more){q.push({text:t,reply:reply||null,more:more||{},at:new Date().toISOString(),after:h.loaded()?top():null,st:0,tries:0,id:0,no:false});draw();next();},
+read:function(){for(var i=0;i<q.length;i++)if(q[i].after===null)q[i].after=top();settle();},
+retry:function(net){for(var i=0;i<q.length;i++)if(q[i].st===2&&!(net&&q[i].no)){q[i].st=0;q[i].tries=q[i].no?0:1;q[i].no=false;}draw();next();},
+remove:function(o){drop(o);draw();}};}
   try {
     W.dev = localStorage.getItem('yn-web-dev');
     W.seen = Number(localStorage.getItem('yn-web-seen') || 0);
@@ -374,15 +596,27 @@
     return Array.from(a, (b) => b.toString(16).padStart(2, '0')).join('');
   }
   async function rpc(fn, body) {
-    const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, {
-      method: 'POST',
-      headers: { 'apikey': ANON_KEY, 'Authorization': 'Bearer ' + ANON_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify(body || {}),
-    });
-    if (!r.ok) throw new Error(r.status);
-    const t = await r.text();
-    return t ? JSON.parse(t) : null;
+    // 20 ثانية بالكثير: طلب معلّق على نت ضعيف كان يوقف المحادثة
+    const ac = window.AbortController ? new AbortController() : null, tm = ac && setTimeout(() => ac.abort(), 20000);
+    try {
+      const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, {
+        method: 'POST',
+        headers: { 'apikey': ANON_KEY, 'Authorization': 'Bearer ' + ANON_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify(body || {}), signal: ac ? ac.signal : undefined,
+      });
+      if (!r.ok) throw Object.assign(new Error(r.status), { status: r.status });
+      const t = await r.text();
+      return t ? JSON.parse(t) : null;
+    } finally { clearTimeout(tm); }
   }
+  // النت أو السيرفر متعطّل (يحاول الطابور لحاله)، مو رفض
+  const netErr = (e) => !e.status || e.status >= 500 || e.status === 404 || e.status === 408 || e.status === 429;
+  // الكيبورد العربي يكتب ٧٧٩، والسيرفر ياخذ 0-9 بس: يتحوّل وهو يكتب (كان الرقم يضيع أو الطلب ينرفض)
+  const digits = (s) => s.replace(/[\u0660-\u0669]/g, (c) => c.charCodeAt(0) - 0x0660).replace(/[\u06F0-\u06F9]/g, (c) => c.charCodeAt(0) - 0x06F0);
+  document.querySelectorAll('input[inputmode=tel]').forEach((i) => i.addEventListener('input', () => {
+    const v = digits(i.value); if (v === i.value) return;
+    const p = i.selectionStart; i.value = v; try { i.setSelectionRange(p, p); } catch (e) {}
+  }));
   function hm(at) {
     const d = new Date(at); let h = d.getHours(); const m = d.getMinutes();
     const ap = h < 12 ? 'ص' : 'م'; h = h % 12 || 12;
@@ -392,10 +626,10 @@
   function render() {
     const box = $('wcMs');
     const atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
-    const out = [];
-    if (!W.msgs.length && !W.pend.length) {
+    const rows = [];
+    if (!W.msgs.length && !out.items().length) {
       const w = el('div', 'm', 'هلا 👋 اسألنا عن الباقات أو التغطية في منطقتك أو أي شي، ونرد عليك هنا.');
-      out.push(w);
+      rows.push(w);
     }
     for (const m of W.msgs) {
       const b = el('div', 'm' + (m.admin ? '' : ' me') + (m.deleted ? ' del' : ''));
@@ -408,17 +642,25 @@
         else b.appendChild(document.createTextNode(m.text || ''));
       }
       b.appendChild(el('span', 'tm', (m.ed ? 'معدّلة · ' : '') + hm(m.at)));
-      out.push(b);
+      rows.push(b);
     }
-    for (const p of W.pend) {
-      const b = el('div', 'm me pend', p.text);
-      b.appendChild(el('span', 'tm', hm(p.at)));
-      out.push(b);
+    // اللي في الطابور: 🕒 لين تنرسل، والفاشلة تبقى بنصها وزرين
+    for (const o of out.items()) {
+      const b = el('div', 'm me' + (o.st === 0 ? ' pend' : ''), o.text);
+      if (o.st !== 2) b.appendChild(el('span', 'tm', hm(o.at)));
+      else {
+        const f = el('div', 'nosent', 'ما انرسلت ');
+        const again = el('button', '', 'إعادة'), del = el('button', '', 'حذف');
+        again.type = del.type = 'button';
+        again.onclick = () => out.retry(); del.onclick = () => out.remove(o);
+        f.append(again, del); b.appendChild(f);
+      }
+      rows.push(b);
     }
     const now = Date.now();
     W.notes = W.notes.filter((n) => n.until > now);
-    for (const n of W.notes) out.push(el('div', 'nt', n.t));
-    box.replaceChildren(...out);
+    for (const n of W.notes) rows.push(el('div', 'nt', n.t));
+    box.replaceChildren(...rows);
     if (atEnd || W.forceEnd) { box.scrollTop = box.scrollHeight; W.forceEnd = false; }
     badge();
   }
@@ -432,9 +674,13 @@
     W.busy = true;
     try {
       const r = await rpc('web_chat_poll', { p_device: W.dev, p_rev: W.rev, p_read: W.open });
-      if (r && r.msgs) { W.rev = r.rev; W.msgs = r.msgs; W.blocked = r.blocked; render(); }
+      W.loaded = true;
+      if (r && r.msgs) { W.rev = r.rev; W.msgs = r.msgs; W.blocked = r.blocked; }
+      out.read();
+      if (r && r.msgs) render();
       if (W.open) markSeen();
-    } catch (e) {} finally { W.busy = false; }
+      return true;
+    } catch (e) { return false; } finally { W.busy = false; }
   }
   function markSeen() {
     const last = W.msgs.reduce((a, m) => (m.admin && m.id > a ? m.id : a), W.seen);
@@ -458,17 +704,43 @@
         $('wcAv').textContent = '';
       }
       const sub = $('wcSub');
-      if (p.online) { sub.replaceChildren(el('i'), document.createTextNode('متصل الحين')); }
+      if (p.online) { sub.replaceChildren(el('i'), document.createTextNode('متصل الآن')); }
       else sub.textContent = p.status || 'اكتب سؤالك ونرد عليك هنا';
     } catch (e) {}
   }
+  const ERR = {
+    blocked: 'ما تقدر ترسل رسائل من هنا.',
+    too_many: 'أرسلت رسائل كثير: جرّب بعد شوي.',
+    invalid: 'الرسالة طويلة أو فاضية.',
+  };
+  // الرسايل تنرسل وحدة ورا وحدة بالترتيب، والفاشلة تبقى في المحادثة (كانت ترجع للخانة فوق اللي يكتبه الزائر)
+  const out = ynOutbox({
+    key: 'yn-web-out', msgs: () => W.msgs, loaded: () => W.loaded, draw: () => render(),
+    fresh: function again(cb) { if (W.busy) { setTimeout(() => again(cb), 300); return; } W.rev = null; poll().then((ok) => cb(ok === true)); },
+    sent: () => { W.rev = null; visit(); poll().then(schedule); }, // الزيارة تنربط بالمحادثة على طول
+    lost: () => note('ما وصلت: تأكد إنك متصل بالنت.'),
+    refused: (r, o) => {
+      const e = r && r.error;
+      if (e === 'need_name') { // المحادثة انحذفت والاسم ما هو محفوظ: يرجع نصها للخانة ويسأله عن اسمه
+        out.remove(o); $('wcT').value = [o.text, $('wcT').value].filter(Boolean).join('\n'); autoGrow(); askName(); return true;
+      }
+      if (e === 'blocked') setBlocked(true);
+      note(ERR[e] || 'ما انرسلت: جرّب مرة ثانية.');
+      return e === 'too_many' || e === 'blocked';
+    },
+    send: (o, cb) => rpc('web_chat_send', { p_device: W.dev, p_text: o.text, p_name: o.more.name || null, p_phone: o.more.phone || null,
+                                            p_ua: navigator.userAgent.slice(0, 300) }).then((r) => cb(r, false), (e) => cb(null, netErr(e))),
+  });
+  addEventListener('online', () => out.retry(true));
   function openChat() {
     W.open = true;
     $('wc').hidden = false; $('fab').hidden = true;
     W.forceEnd = true;
     render(); loadProfile(); poll(); schedule();
     setTimeout(() => $('wcT').focus(), 50);
-    try { history.pushState({ wc: 1 }, ''); } catch (e) {}
+    // زر الرجوع في الجوال يقفلها (شاشة كاملة). في الكمبيوتر نافذة جنب الصفحة: ضغطة على قسم كانت تقفلها
+    W.hist = matchMedia('(max-width: 600px)').matches;
+    if (W.hist) try { history.pushState({ wc: 1 }, ''); } catch (e) {}
   }
   function closeChat(fromBack) {
     if (!W.open) return;
@@ -484,31 +756,14 @@
     openChat();
   }
   $('wcX').addEventListener('click', () => closeChat(false));
-  addEventListener('popstate', () => closeChat(true));
+  addEventListener('popstate', () => { if (W.hist) closeChat(true); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') closeChat(false); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && W.open) poll(); });
 
-  const ERR = {
-    blocked: 'ما تقدر ترسل رسائل من هنا.',
-    too_many: 'أرسلت رسائل كثير: جرّب بعد شوي.',
-    invalid: 'الرسالة طويلة أو فاضية.',
-  };
-  async function send(text, name, phone) {
-    if (!W.dev) { W.dev = newDev(); try { localStorage.setItem('yn-web-dev', W.dev); } catch (e) {} }
-    const p = { text, at: new Date().toISOString() };
-    W.pend.push(p); W.forceEnd = true; render();
-    try {
-      const r = await rpc('web_chat_send', { p_device: W.dev, p_text: text, p_name: name || null, p_phone: phone || null,
-                                             p_ua: navigator.userAgent.slice(0, 300) });
-      W.pend.splice(W.pend.indexOf(p), 1);
-      if (r && r.error === 'need_name') { $('wcT').value = text; askName(); render(); return; }
-      if (r && r.error) { $('wcT').value = text; note(ERR[r.error] || 'ما انرسلت: جرّب مرة ثانية.'); return; }
-      W.rev = null; await poll(); schedule();
-    } catch (e) {
-      W.pend.splice(W.pend.indexOf(p), 1);
-      $('wcT').value = text;
-      note('ما انرسلت: تأكد إنك متصل بالنت وجرّب ثاني.');
-    }
+  function send(text, name, phone) {
+    if (!W.dev) { W.dev = newDev(); W.loaded = true; try { localStorage.setItem('yn-web-dev', W.dev); } catch (e) {} }
+    W.forceEnd = true;
+    out.push(text, null, { name, phone });
   }
   function askName() {
     $('wcWho').hidden = false; $('wcBar').hidden = true;
@@ -521,13 +776,13 @@
     if (!t) return;
     let known = false;
     try { known = !!localStorage.getItem('yn-web-name'); } catch (e2) {}
-    if (!known && !W.msgs.length) { askName(); return; }
+    if (!known && !W.msgs.length && !out.items().length) { askName(); return; }
     $('wcT').value = ''; autoGrow();
     send(t);
   });
   $('wcWho').addEventListener('submit', (e) => {
     e.preventDefault();
-    const n = $('wcN').value.trim(), ph = $('wcP').value.trim(), t = $('wcT').value.trim();
+    const n = $('wcN').value.trim(), ph = digits($('wcP').value.trim()), t = $('wcT').value.trim();
     if (!n) { $('wcN').focus(); return; }
     try { localStorage.setItem('yn-web-name', n); } catch (e2) {}
     $('wcWho').hidden = true; $('wcBar').hidden = false;
@@ -541,6 +796,59 @@
     if (e.key === 'Enter' && !e.shiftKey && matchMedia('(pointer: fine)').matches) { e.preventDefault(); $('wcBar').requestSubmit(); }
   });
   if (W.dev) { poll(); schedule(); }
+
+  // ===== الزيارة (update_v129): أي قسم شاف وكم قعد ونوع جهازه، والمحظور ما يراسل ولا يسجّل طلب =====
+  // رقم عشوائي في المتصفح؛ العنوان والدولة يقراهم السيرفر من الطلب. قبل v129 الطلب يفشل بهدوء والصفحة تمشي.
+  const V = { id: null, seen: new Set(), secs: 0, from: document.hidden ? 0 : Date.now(), busy: false };
+  try {
+    V.id = localStorage.getItem('yn-web-vid');
+    if (!V.id) { V.id = newDev(); localStorage.setItem('yn-web-vid', V.id); }
+  } catch (e) { V.id = null; } // المتصفح ما يحفظ: كل تحديث كان بينحسب زائر جديد
+  function refHost() {
+    try { const h = new URL(document.referrer).hostname; return h && h !== location.hostname ? h : null; } catch (e) { return null; }
+  }
+  function takeSecs() {
+    if (V.from) { V.secs += (Date.now() - V.from) / 1000; V.from = document.hidden ? 0 : Date.now(); }
+    const n = Math.floor(V.secs); V.secs -= n;
+    return Math.min(n, 300);
+  }
+  function setBlocked(on) {
+    document.documentElement.classList.toggle('blk', on);
+    if (on) closeChat(false);
+  }
+  async function visit(last) {
+    if (!V.id || navigator.webdriver && !window.ynTest) return;
+    let form = null, tz = null;
+    try { form = localStorage.getItem('yn-web-sdev'); } catch (e) {}
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+    try {
+      const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/site_visit', {
+        method: 'POST', keepalive: !!last,
+        headers: { 'apikey': ANON_KEY, 'Authorization': 'Bearer ' + ANON_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_vid: V.id, p_chat: W.dev, p_form: form, p_seen: [...V.seen], p_secs: takeSecs(), p_ref: refHost(),
+                               p_ua: navigator.userAgent.slice(0, 300), p_lang: navigator.language || null, p_tz: tz }),
+      });
+      if (r.ok && !last) { const j = await r.json(); setBlocked(!!(j && j.blocked)); }
+    } catch (e) {}
+  }
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { V.seen.add(e.target.id); io.unobserve(e.target); } }),
+      { rootMargin: '-25% 0px -25% 0px' });
+    ['packages', 'areas', 'want', 'shops', 'how', 'sell', 'contact'].forEach((id) => io.observe($(id)));
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href],[data-chat]');
+    if (!a) return;
+    const h = a.getAttribute('href') || '';
+    const k = a.hasAttribute('data-chat') ? 'chat' : /wa\.yousefnet\.com|wa\.me/.test(h) ? 'wa' : /news\.yousefnet\.com/.test(h) ? 'news'
+      : /status\.html/.test(h) ? 'status' : h.startsWith('tel:') ? 'call' : a.closest('#shopList') ? 'map' : null;
+    if (k) V.seen.add(k);
+  }, true);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) visit(true); else V.from = Date.now();
+  });
+  visit();
+  setInterval(() => { if (!document.hidden) visit(); }, 60000);
 
 
   // ===== منطقتك ما فيها تغطية؟ =====
@@ -565,7 +873,7 @@
   $('covF').addEventListener('submit', async (e) => {
     e.preventDefault();
     const msg = $('cMsg'), btn = $('cBtn');
-    const area = $('cArea').value.trim(), phone = $('cPhone').value.replace(/[^0-9]/g, '');
+    const area = $('cArea').value.trim(), phone = digits($('cPhone').value).replace(/[^0-9]/g, '');
     msg.className = 'sMsg err';
     if (area.length < 2) { msg.textContent = 'اكتب اسم منطقتك.'; $('cArea').focus(); return; }
     if (phone.length < 7 || phone.length > 15) { msg.textContent = 'اكتب رقم جوالك صح.'; $('cPhone').focus(); return; }
@@ -583,7 +891,7 @@
         covLoc = null; $('cLoc').textContent = '📍 أضف موقعي (اختياري)';
       } else {
         msg.className = 'sMsg err';
-        msg.textContent = { too_many: 'أرسلت طلبات كثير: جرّب بكرة.', phone: 'اكتب رقم جوالك صح.', area: 'اكتب اسم منطقتك.' }[r && r.error]
+        msg.textContent = { blocked: 'ما تقدر ترسل من هنا.', closed: 'وقّفنا طلبات التغطية الآن: راسلنا على الواتساب.', too_many: 'أرسلت طلبات كثير: جرّب بكرة.', phone: 'اكتب رقم جوالك صح.', area: 'اكتب اسم منطقتك.' }[r && r.error]
           || 'ما انرسل: جرّب مرة ثانية.';
       }
     } catch (e3) {
@@ -599,7 +907,7 @@
   $('sellF').addEventListener('submit', async (e) => {
     e.preventDefault();
     const msg = $('sMsg'), btn = $('sBtn');
-    const shop = $('sShop').value.trim(), phone = $('sPhone').value.replace(/[^0-9]/g, '');
+    const shop = $('sShop').value.trim(), phone = digits($('sPhone').value).replace(/[^0-9]/g, '');
     msg.className = 'sMsg err';
     if (!shop) { msg.textContent = 'اكتب اسم المحل.'; $('sShop').focus(); return; }
     if (phone.length < 7 || phone.length > 15) { msg.textContent = 'اكتب رقم جوالك صح.'; $('sPhone').focus(); return; }
@@ -616,7 +924,8 @@
         $('sellF').querySelectorAll('input,textarea').forEach((i) => { i.value = ''; });
       } else {
         msg.className = 'sMsg err';
-        msg.textContent = { too_many: 'أرسلت طلبات كثير: جرّب بكرة أو راسلنا على الواتساب.', phone: 'اكتب رقم جوالك صح.',
+        msg.textContent = { blocked: 'ما تقدر ترسل من هنا.', closed: 'وقّفنا استقبال المحلات الآن: راسلنا على الواتساب.',
+                            too_many: 'أرسلت طلبات كثير: جرّب بكرة أو راسلنا على الواتساب.', phone: 'اكتب رقم جوالك صح.',
                             name: 'اكتب اسم المحل.' }[r && r.error] || 'ما انرسل: جرّب مرة ثانية.';
       }
     } catch (e3) {
