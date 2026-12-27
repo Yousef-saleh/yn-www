@@ -129,6 +129,8 @@
   details.ask .tx { flex: 1; min-width: 0; line-height: 1.5; } details.ask small { display: block; font-weight: 400; color: var(--muted); }
   details.ask summary::after { content: "‹"; font-size: 26px; line-height: 1; color: var(--muted); transition: transform .15s; }
   details.ask[open] summary::after { transform: rotate(-90deg); }
+  /* «اطلب التغطية» قسم لحاله (له مفتاح لحاله)، وتحت قائمة المناطق على طول لما تكون ظاهرة */
+  #areas:not([hidden]) + #want { padding-top: 0; scroll-margin-top: 66px; }
   #sell details.ask { background: linear-gradient(120deg, #073449, #0E6488); color: #fff; border: 0; }
   #sell details.ask small, #sell details.ask summary::after { color: #C9E6F5; }
   #sell details.ask .bi { background: rgba(255,255,255,.14); } #sell details.ask .bi svg { fill: #fff; }
@@ -210,7 +212,7 @@
   #wc .who input, #wc .bar textarea { font: inherit; border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; background: var(--bg); color: var(--ink); width: 100%; }
   #wc .bar { display: flex; gap: 8px; align-items: flex-end; padding: 8px; background: #F0F2F5; }
   @media (prefers-color-scheme: dark) { #wc .bar { background: #1F2C34; } }
-  #wc .bar textarea { resize: none; border-radius: 20px; max-height: 120px; border: 0; background: var(--card); }
+  #wc .bar textarea { resize: none; border-radius: 20px; max-height: 120px; border: 0; outline: 0; background: var(--card); }
   #wc .snd { width: 42px; height: 42px; border-radius: 50%; border: 0; background: #00A884; display: grid; place-items: center; cursor: pointer; flex-shrink: 0; }
   #wc .snd svg { width: 20px; height: 20px; fill: #fff; transform: scaleX(-1); }
   #wc .snd:disabled { opacity: .5; }
@@ -287,11 +289,14 @@
 
   <section id="areas">
     <h2>المناطق اللي فيها تغطية</h2>
-    <p class="sub">لو منطقتك مو هنا <a href="#want">اطلب التغطية لها</a>، يمكن واصلتك أو قريب نوصلك.</p>
+    <p class="sub"><span id="areaAsk">لو منطقتك مو هنا <a href="#want">اطلب التغطية لها</a>، يمكن واصلتك أو قريب نوصلك.</span><span id="areaOnly" hidden>الأماكن اللي توصلها شبكة يوسف نت.</span></p>
     <div class="chips" id="areaList"><span class="muted">لحظة…</span></div>
-    <details class="ask" id="want">
+  </section>
+
+  <section id="want">
+    <details class="ask">
       <summary><span class="bi"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></span>
-        <div class="tx">منطقتك مو هنا؟ اطلب التغطية<small>كل ما زادت الطلبات من منطقة، كانت أقرب</small></div></summary>
+        <div class="tx"><span id="wantT">منطقتك مو هنا؟ اطلب التغطية</span><small>كل ما زادت الطلبات من منطقة، كانت أقرب</small></div></summary>
       <form class="sell" id="covF" novalidate>
         <label>المنطقة أو الحارة<input id="cArea" maxlength="60" required></label>
         <label>اسمك<input id="cName" maxlength="40" autocomplete="name"></label>
@@ -370,8 +375,9 @@
     <button type="submit" class="btn wa" style="justify-content:center;border:0;font:inherit;font-weight:700;background:#00A884">إرسال</button>
   </form>
   <form class="bar" id="wcBar">
-    <textarea id="wcT" rows="1" maxlength="500" placeholder="اكتب رسالتك…"></textarea>
+    <!-- الإرسال يمين مثل كل محادثاتنا (بطلب يوسف) -->
     <button type="submit" class="snd" id="wcS" aria-label="إرسال"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button>
+    <textarea id="wcT" rows="1" maxlength="500" placeholder="اكتب رسالتك…"></textarea>
   </form>
 </div>
 
@@ -447,14 +453,24 @@
   }
   function renderAreas(list) {
     const box = $('areaList');
-    if (!list.length) { box.replaceChildren(el('span', 'muted', 'اكتب منطقتك تحت ونقولك لو فيه تغطية عندك.')); return; }
+    if (!list.length) {
+      box.replaceChildren(el('span', 'muted', ($('want').hidden ? 'راسلنا على الواتساب' : 'اكتب منطقتك تحت') + ' ونقولك لو فيه تغطية عندك.'));
+      return;
+    }
     box.replaceChildren(...list.map((a) => { const c = el('span', 'chip'); c.append(svg(ICONS.map), a); return c; }));
   }
-  // أقسام يقفلها المدير من التطبيق (site_sections): تختفي من الصفحة والشريط. آخر حالة محفوظة عشان ما تطلع لحظة ثم تختفي
+  // أقسام يقفلها المدير من التطبيق (site_sections): تختفي من الصفحة والشريط. آخر حالة محفوظة عشان ما تطلع لحظة ثم تختفي.
+  // قائمة المناطق ونموذج «اطلب التغطية» كل واحد بمفتاحه، وتبويب «التغطية» للي يبقى منهم
+  const covTab = document.querySelector('nav.tabs a[href="#areas"]'), sellTab = document.querySelector('nav.tabs a[href="#sell"]');
   function setClosed(list) {
-    ['areas', 'sell'].forEach((k) => {
-      $(k).hidden = document.querySelector('nav.tabs a[href="#' + k + '"]').hidden = list.includes(k);
-    });
+    ['areas', 'want', 'sell'].forEach((k) => { $(k).hidden = list.includes(k); });
+    const noList = $('areas').hidden, noForm = $('want').hidden;
+    sellTab.hidden = $('sell').hidden;
+    covTab.hidden = noList && noForm;
+    covTab.setAttribute('href', noList ? '#want' : '#areas');
+    $('areaAsk').hidden = noForm;
+    $('areaOnly').hidden = !noForm;
+    $('wantT').textContent = noList ? 'اطلب التغطية لمنطقتك' : 'منطقتك مو هنا؟ اطلب التغطية';
   }
   try { setClosed(JSON.parse(localStorage.getItem('yn-web-closed')) || []); } catch (e) {}
   let shops = [];
@@ -529,7 +545,7 @@
 
   // رابط لنموذج مقفول (اطلب التغطية، بيع كروتنا) يفتحه
   function openForm(hash) {
-    const d = hash === '#want' ? $('want') : hash === '#sell' ? $('sell').querySelector('details') : null;
+    const d = hash === '#want' || hash === '#sell' ? $(hash.slice(1)).querySelector('details') : null;
     if (d) d.open = true;
   }
   document.addEventListener('click', (e) => {
@@ -541,14 +557,13 @@
   // القسم اللي قدامك يتلوّن في الشريط
   (() => {
     const box = document.querySelector('nav.tabs .wrap'), tabs = [...box.querySelectorAll('a')];
-    const secs = tabs.map((a) => $(a.getAttribute('href').slice(1)));
     let cur = 0, tick = false;
     const run = () => {
       tick = false;
       let n = 0;
-      secs.forEach((x, i) => { if (!x.hidden && x.getBoundingClientRect().top <= 140) n = i; });
+      tabs.forEach((a, i) => { const x = $(a.getAttribute('href').slice(1)); if (!x.hidden && x.getBoundingClientRect().top <= 140) n = i; });
       // آخر الصفحة: الأقسام القصيرة ما توصل فوق
-      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) n = secs.length - 1;
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) n = tabs.length - 1;
       if (n === cur) return;
       tabs[cur].classList.remove('on'); tabs[n].classList.add('on'); cur = n;
       const a = tabs[n].getBoundingClientRect(), b = box.getBoundingClientRect();
