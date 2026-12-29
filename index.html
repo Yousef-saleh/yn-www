@@ -91,6 +91,15 @@
   .tk .no { direction: ltr; font-size: 30px; font-weight: 700; letter-spacing: 3px; }
   .tk small { color: #5E7480; }
 
+  /* تطبيق الزبائن (update_v142): يطلع لما المدير يطلّع زر التحميل */
+  .app { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; padding: 18px; color: #fff; border-radius: 20px;
+         background: linear-gradient(120deg, #052A3C, #0E6488); box-shadow: 0 10px 28px rgba(7,52,73,.18); }
+  .app img { width: 60px; height: 60px; border-radius: 16px; display: block; }
+  .app .t { flex: 1; min-width: 190px; }
+  .app h2 { margin: 0; }
+  .app p { margin: 2px 0 0; color: #C9E6F5; font-size: 15px; }
+  @media (max-width: 599px) { .app .btn { width: 100%; justify-content: center; } }
+
   /* الأقسام */
   nav.tabs { position: sticky; top: 0; z-index: 5; background: var(--bg); box-shadow: 0 1px 0 var(--line); }
   nav.tabs .wrap { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
@@ -191,9 +200,9 @@
   .fab svg { width: 22px; height: 22px; fill: #fff; }
   .fab .n { background: #fff; color: #00A884; border-radius: 999px; min-width: 22px; height: 22px; display: grid; place-items: center; font-size: 13px; padding: 0 6px; }
   #wc { position: fixed; z-index: 30; left: 16px; bottom: 16px; width: 380px; height: min(600px, calc(100vh - 32px)); display: flex; flex-direction: column;
-        background: #EFEAE2; border-radius: 18px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.3); }
+        background: var(--c0); border-radius: 18px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.3); }
   @media (max-width: 600px) { #wc { inset: 0; width: auto; height: auto; border-radius: 0; } }
-  @media (prefers-color-scheme: dark) { #wc { background: #0B141A; } }
+  /* --c0..4 من THEMES (paint): الخلفية، فقاعتي، فقاعة يوسف نت، النص، الوقت. و.night السمة الليلية */
   #wc .hd { background: var(--navy); color: #fff; display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
   #wc .av { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.15); display: grid; place-items: center; font-weight: 700;
             background-size: cover; background-position: center; flex-shrink: 0; }
@@ -202,27 +211,73 @@
   #wc .hd small { color: #C9E6F5; display: flex; align-items: center; gap: 5px; }
   #wc .hd small i { width: 8px; height: 8px; border-radius: 50%; background: #25D366; display: inline-block; }
   #wc .x { background: none; border: 0; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; padding: 4px 8px; }
-  #wc .ms { flex: 1; overflow-y: auto; padding: 12px 10px; display: flex; flex-direction: column; gap: 4px; }
-  #wc .m { max-width: 82%; padding: 6px 10px 4px; border-radius: 10px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15.5px;
-           box-shadow: 0 1px 1px rgba(0,0,0,.08); color: #111B21; background: #fff; align-self: flex-start; }
-  #wc .m.me { background: #D9FDD3; align-self: flex-end; }
-  @media (prefers-color-scheme: dark) { #wc .m { background: #1F2C34; color: #E9EDEF; } #wc .m.me { background: #144D37; } }
-  #wc .m .tm { display: block; text-align: left; font-size: 11px; color: #667781; margin-top: 2px; }
-  @media (prefers-color-scheme: dark) { #wc .m .tm { color: #8696A0; } }
-  #wc .m.del { font-style: italic; color: #667781; }
-  #wc .m img { display: block; max-width: 100%; max-height: 300px; border-radius: 8px; margin-bottom: 4px; }
+  #wc .pin { font-size: 13px; padding: 6px 12px; background: var(--c2); color: var(--c3); border-bottom: 1px solid rgba(127,127,127,.25); cursor: pointer;
+             white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #wc .ms { flex: 1; overflow: hidden auto; overscroll-behavior: contain; padding: 12px 10px; display: flex; flex-direction: column; gap: 4px; }
+  /* رسايلي يمين ويوسف نت يسار، مثل صفحة الهوتسبوت */
+  #wc .m { position: relative; max-width: 82%; padding: 6px 10px 4px; border-radius: 4px 12px 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15.5px;
+           box-shadow: 0 1px 1px rgba(0,0,0,.08); color: var(--c3); background: var(--c2); align-self: flex-end; touch-action: pan-y; }
+  #wc .m.me { background: var(--c1); align-self: flex-start; border-radius: 12px 4px 12px 12px; }
+  /* الضغطة المطوّلة = القائمة، فما يطلع تحديد النص حق الجوال (الكمبيوتر يحدّد وينسخ عادي) */
+  @media (pointer: coarse) { #wc .m { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } }
+  #wc .m .tm { display: block; text-align: left; font-size: 11px; color: var(--c4); margin-top: 2px; }
+  #wc .m .off { font-style: italic; color: var(--c4); }
+  #wc .m .im { display: block; max-width: 100%; max-height: 300px; border-radius: 8px; margin-bottom: 4px; cursor: pointer; }
   #wc .m audio { width: 230px; max-width: 100%; }
+  #wc .m .q { display: block; background: rgba(127,127,127,.16); border-right: 3px solid #25D366; border-radius: 6px; padding: 3px 7px; margin-bottom: 4px; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #wc .m .q.a { border-right-color: #5BC2EE; }
+  #wc .m .q b { display: block; font-size: 12px; }
+  #wc .m .pdf { display: flex; align-items: center; gap: 8px; min-width: 180px; padding: 8px 10px; border-radius: 8px; margin-bottom: 2px; background: rgba(127,127,127,.14); color: inherit; text-decoration: none; font-size: 13px; }
+  #wc .m .pdf b { flex: none; width: 34px; height: 40px; border-radius: 4px; display: grid; place-items: center; background: #E53935; color: #fff; font-size: 10px; }
+  /* التفاعل تحت الفقاعة */
+  #wc .m em { position: absolute; bottom: -14px; left: 8px; font-style: normal; background: #fff; border-radius: 10px; padding: 0 5px; font-size: 13px; line-height: 20px; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+  #wc .m.me em { left: auto; right: 8px; }
+  #wc .m.rx { margin-bottom: 14px; }
+  /* صور ورا بعض من نفس الطرف = ألبوم */
+  #wc .alb { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 232px; margin-bottom: 2px; }
+  #wc .alb .ai { position: relative; height: 114px; border-radius: 6px; overflow: hidden; cursor: pointer; background: rgba(127,127,127,.2); touch-action: pan-y; }
+  #wc .alb.n2 .ai { height: 156px; }
+  #wc .alb.n3 .ai:first-child { grid-column: 1 / 3; }
+  #wc .alb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #wc .alb .more { position: absolute; inset: 0; background: rgba(0,0,0,.5); color: #fff; font-size: 26px; font-weight: 700; display: grid; place-items: center; direction: ltr; }
+  /* قائمة الرسالة وعارض الصور: طبقة فوق المحادثة (openOver) */
+  .wcmenu { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.35); display: grid; place-items: center; }
+  .wcmenu .cd { background: #fff; color: #10222C; border-radius: 16px; min-width: 250px; max-width: 90%; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  .wcmenu .er { display: flex; justify-content: space-around; padding: 10px 6px; border-bottom: 1px solid #eee; }
+  .wcmenu button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  .wcmenu .er button { font-size: 26px; line-height: 1.4; padding: 2px 6px; border-radius: 50%; }
+  .wcmenu .er button.on { background: #CDEBFA; }
+  .wcmenu .it { display: block; width: 100%; text-align: start; padding: 13px 18px; font-size: 15px; border-bottom: 1px solid #f2f2f2; }
+  .wcmenu .it.dl { color: #D32F2F; }
+  .wcgal { position: fixed; inset: 0; z-index: 40; background: #000; display: flex; align-items: center; justify-content: center; touch-action: pan-y; }
+  .wcgal img { max-width: 100%; max-height: 100%; object-fit: contain; user-select: none; }
+  .wcgal button { position: absolute; background: rgba(255,255,255,.14); border: 0; color: #fff; border-radius: 50%; width: 44px; height: 44px; font-size: 24px; line-height: 1; cursor: pointer; }
+  .wcgal .gx { top: 12px; left: 12px; }
+  .wcgal .gp { right: 10px; top: calc(50% - 22px); }
+  .wcgal .gn { left: 10px; top: calc(50% - 22px); }
+  .wcgal span { position: absolute; top: 22px; inset-inline: 0; text-align: center; color: #fff; font-size: 14px; direction: ltr; pointer-events: none; }
   #wc .m.pend { opacity: .75; }
   #wc .m.pend .tm::after { content: ' 🕒'; }
   #wc .nosent { color: #C0392B; font-size: 12.5px; font-weight: 700; margin-top: 3px; }
   #wc .nosent button { font: inherit; color: inherit; background: none; border: 1px solid currentColor; border-radius: 999px; padding: 1px 10px; margin-inline-start: 6px; cursor: pointer; }
-  @media (prefers-color-scheme: dark) { #wc .nosent { color: #FF8A80; } }
+  #wc.night .nosent { color: #FF8A80; }
   #wc .nt { align-self: center; background: #FFF3C4; color: #54430A; font-size: 13px; border-radius: 8px; padding: 4px 10px; text-align: center; }
   #wc .who { background: var(--card); color: var(--ink); padding: 12px; display: grid; gap: 8px; border-top: 1px solid var(--line); }
-  #wc .who input, #wc .bar textarea { font: inherit; border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; background: var(--bg); color: var(--ink); width: 100%; }
-  #wc .bar { display: flex; gap: 8px; align-items: flex-end; padding: 8px; background: #F0F2F5; }
-  @media (prefers-color-scheme: dark) { #wc .bar { background: #1F2C34; } }
-  #wc .bar textarea { resize: none; border-radius: 20px; max-height: 120px; border: 0; outline: 0; background: var(--card); }
+  #wc .who input { font: inherit; border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; background: var(--bg); color: var(--ink); width: 100%; }
+  /* شريط الكتابة مثل الصفحة (بطلب يوسف): الإرسال والكاميرا يمين، الحقل، والرفع (+) يسار */
+  #wc .bar { display: flex; gap: 6px; align-items: flex-end; padding: 8px; background: #F0F2F5; }
+  #wc .pill { flex: 1; min-width: 0; display: flex; align-items: flex-end; background: #fff; color: #10222C; border-radius: 22px; }
+  #wc .pill textarea { font: inherit; flex: 1; min-width: 0; resize: none; max-height: 120px; border: 0; outline: 0; background: transparent; color: inherit; padding: 9px 14px; box-sizing: border-box; }
+  #wc .att { flex: none; width: 40px; height: 44px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; color: #54656F; }
+  /* «أنت: …» فوق الشريط لما ترد على رسالة */
+  #wc .rp { display: flex; align-items: center; gap: 6px; padding: 8px 12px 0; background: #F0F2F5; color: #10222C; font-size: 13px; }
+  #wc .rp span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-right: 3px solid #5BC2EE; padding-right: 8px; }
+  #wc .rp button { font: inherit; font-size: 22px; line-height: 1; background: none; border: 0; color: inherit; padding: 4px 8px; cursor: pointer; }
+  #wc.night .bar, #wc.night .rp { background: #1F2C34; color: #EAF4F8; }
+  #wc.night .pill { background: #0E2C3B; color: #EAF4F8; }
+  #wc.night .att { color: #8696A0; }
+  #wc .att svg { width: 26px; height: 26px; fill: currentColor; }
+  #wc .att.clip svg { width: 30px; height: 30px; }
   #wc .snd { width: 42px; height: 42px; border-radius: 50%; border: 0; background: #00A884; display: grid; place-items: center; cursor: pointer; flex-shrink: 0; }
   #wc .snd svg { width: 20px; height: 20px; fill: #fff; transform: scaleX(-1); }
   #wc .snd:disabled { opacity: .5; }
@@ -241,6 +296,20 @@
   @media (prefers-color-scheme: dark) { .sMsg.ok { color: #5BD69A; } .sMsg.err { color: #FF8A80; } }
   [hidden] { display: none !important; }
   .blk .fab, .blk #wc, .blk [data-chat], .blk details.ask { display: none !important; }
+  /* المدير طفّى «راسلنا» في الموقع (site_info.closed فيها chat): الزر يختفي، والمحادثة المفتوحة يطلع فيها الواتساب بدل
+     الكتابة. ولو وصلت الزائر رسالة من المدير وما قراها (unr) يبقى الزر عشان يقراها */
+  #wcOff { display: none; background: var(--card); color: var(--ink); border-top: 1px solid var(--line); padding: 14px 12px; gap: 10px 14px; flex-wrap: wrap; align-items: center; justify-content: center; font-size: 14.5px; }
+  .coff [data-chat]:not(.fab), .coff:not(.unr) .fab, .coff #wcBar, .coff #wcRp, .coff #wcWho, .coff #wcSub, .coff #wc .hi { display: none !important; }
+  .coff #wcOff { display: flex; }
+  .coff .ct a:first-of-type { grid-column: 1 / -1; } /* ثلاث بطاقات بدل أربع */
+  @media (min-width: 860px) { .coff .ct { grid-template-columns: repeat(3, 1fr); } .coff .ct a:first-of-type { grid-column: auto; } }
+  /* المدير وقّف الموقع للصيانة (site_info.maint): شاشة وحدة برسالته والواتساب بدل الأقسام. حالة الشبكة فوق وروابط
+     الأسفل تبقى: القناة وحالة الشبكة مواقع لحالها وشغّالة */
+  #maint h1 { margin-top: 34px; }
+  #maint p { white-space: pre-line; overflow-wrap: anywhere; }
+  .maint .hr, .maint nav.tabs, .maint main, .maint .fab, .maint #wc { display: none !important; }
+  .maint header.hero { min-height: 62vh; }
+  .maint footer { margin-top: 0; }
 </style>
 </head>
 <body>
@@ -248,6 +317,12 @@
   <div class="brand">
     <img src="logo.png" alt="" width="46" height="46"><b>يوسف نت</b>
     <a class="live" id="live" href="https://card.yousefnet.com/status.html" hidden><i></i><span></span></a>
+  </div>
+  <!-- المدير وقّف الموقع للصيانة: تطلع هذي بدل الباقي (setMaint) -->
+  <div id="maint" role="status" hidden>
+    <h1>الموقع تحت <em>الصيانة</em></h1>
+    <p id="maintT"></p>
+    <div class="btns"><a class="btn wa" href="https://wa.yousefnet.com" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.9-4.2-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg> راسلنا على الواتساب</a></div>
   </div>
   <div class="hr">
     <div>
@@ -287,6 +362,14 @@
 </nav>
 
 <main class="wrap">
+  <section id="app" hidden>
+    <div class="app">
+      <img src="logo.png" alt="" width="60" height="60">
+      <div class="t"><h2>تطبيق يوسف نت</h2><p>ادخل النت بضغطة، وشوف كم باقي من كرتك، وينبّهك قبل ما يخلص.</p></div>
+      <a class="btn news" href="https://dl.yousefnet.com/"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg> حمّل التطبيق</a>
+    </div>
+  </section>
+
   <section id="packages">
     <h2>الباقات والأسعار</h2>
     <p class="sub">سعر الكرت للزبون، والمدة من أول ما تدخل.</p>
@@ -383,7 +466,9 @@
     <div class="t"><b id="wcName">يوسف نت</b><small id="wcSub">اكتب سؤالك ونرد عليك هنا</small></div>
     <button type="button" class="x" id="wcX" aria-label="إغلاق">×</button>
   </div>
+  <div class="pin" id="wcPin" hidden></div>
   <div class="ms" id="wcMs"></div>
+  <div class="rp" id="wcRp" hidden><span></span><button type="button" aria-label="إلغاء الرد">×</button></div>
   <form class="who" id="wcWho" hidden>
     <div>قبل ما نرسل: وش اسمك؟</div>
     <input id="wcN" maxlength="40" placeholder="الاسم" autocomplete="name" required>
@@ -391,16 +476,28 @@
     <button type="submit" class="btn wa" style="justify-content:center;border:0;font:inherit;font-weight:700;background:#00A884">إرسال</button>
   </form>
   <form class="bar" id="wcBar">
-    <!-- الإرسال يمين مثل كل محادثاتنا (بطلب يوسف) -->
+    <!-- مثل الصفحة (بطلب يوسف): الإرسال والكاميرا يمين، الحقل، والرفع (+) يسار -->
     <button type="submit" class="snd" id="wcS" aria-label="إرسال"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button>
-    <textarea id="wcT" rows="1" maxlength="500" placeholder="اكتب رسالتك…"></textarea>
+    <button type="button" class="att cam" id="wcCam" aria-label="الكاميرا"><svg viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2 7.17 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3.17L15 2H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/></svg></button>
+    <div class="pill"><textarea id="wcT" rows="1" maxlength="500" placeholder="اكتب رسالتك…"></textarea></div>
+    <button type="button" class="att clip" id="wcClip" aria-label="صورة"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
+    <input type="file" id="wcFl" accept="image/*" multiple hidden>
+    <input type="file" id="wcFc" accept="image/*" capture="environment" hidden>
   </form>
+  <div id="wcOff"><span>المراسلة من هنا مقفولة الآن</span><a class="btn wa" href="https://wa.yousefnet.com" rel="noopener">كلّمنا على الواتساب</a></div>
 </div>
 
 <script>
   const SUPABASE_URL = 'https://aknkwzcgaenbmekmzwwj.supabase.co';
   const ANON_KEY = 'sb_publishable_TGWs81AlDWEOKyJC_g5uAA_Z49QGMhQ';
   const $ = (id) => document.getElementById(id);
+  // الصفحة ما تنعرض داخل صفحة موقع ثاني (ينسخها عنده داخل إطار، أو يخدع الزبون يضغط فيها)
+  // (المتصفحات الجديدة تمنع الخروج من الإطار بدون ضغطة، فتختفي الصفحة أول)
+  if (window.top !== window.self) { document.documentElement.style.display = 'none'; try { window.top.location = window.self.location.href; } catch (e) {} }
+  // جوالات قديمة (آيفون 6، وكروم قبل 2020) ما فيها replaceChildren: بدونها القوائم ما تطلع
+  if (!Element.prototype.replaceChildren) {
+    Element.prototype.replaceChildren = function () { while (this.lastChild) this.removeChild(this.lastChild); this.append.apply(this, arguments); };
+  }
   $('yr').textContent = new Date().getFullYear();
 
   function el(tag, cls, text) {
@@ -478,6 +575,7 @@
   // أقسام يقفلها المدير من التطبيق (site_sections): تختفي من الصفحة والشريط. آخر حالة محفوظة عشان ما تطلع لحظة ثم تختفي.
   // قائمة المناطق ونموذج «اطلب التغطية» كل واحد بمفتاحه، وتبويب «التغطية» للي يبقى منهم
   const covTab = document.querySelector('nav.tabs a[href="#areas"]'), sellTab = document.querySelector('nav.tabs a[href="#sell"]');
+  function chatOff(on) { document.documentElement.classList.toggle('coff', on); }
   function setClosed(list) {
     ['areas', 'want', 'sell'].forEach((k) => { $(k).hidden = list.includes(k); });
     const noList = $('areas').hidden, noForm = $('want').hidden;
@@ -487,8 +585,24 @@
     $('areaAsk').hidden = noForm;
     $('areaOnly').hidden = !noForm;
     $('wantT').textContent = noList ? 'اطلب التغطية لمنطقتك' : 'منطقتك مو هنا؟ اطلب التغطية';
+    chatOff(list.includes('chat'));
   }
   try { setClosed(JSON.parse(localStorage.getItem('yn-web-closed')) || []); } catch (e) {}
+  // «حمّل التطبيق»: مخفي لين المدير يطلّعه (site_info.app)، والآيفون بس لو فيه رابط من أبل. آخر حالة محفوظة عشان ما ينزل اللي تحته
+  function setApp(a) {
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    $('app').hidden = !a || (ios && !a.ios);
+  }
+  try { setApp(JSON.parse(localStorage.getItem('yn-web-app'))); } catch (e) {}
+  // المدير وقّف الموقع للصيانة (site_info.maint: null = شغّال، نص ولو فاضي = رسالته): شاشة الصيانة بدل الأقسام.
+  // آخر حالة محفوظة عشان ما يطلع الموقع لحظة ثم يختفي
+  function setMaint(m) {
+    const on = typeof m === 'string';
+    document.documentElement.classList.toggle('maint', on);
+    $('maint').hidden = !on;
+    if (on) $('maintT').textContent = m.trim() || 'نشتغل على تحسين الموقع، ونرجع لكم قريب إن شاء الله.';
+  }
+  try { setMaint(JSON.parse(localStorage.getItem('yn-web-maint'))); } catch (e) {}
   let shops = [];
   function renderShops() {
     const box = $('shopList');
@@ -516,7 +630,9 @@
   }
   $('shopQ').addEventListener('input', renderShops);
 
-  (async () => {
+  // تنعاد والصفحة مفتوحة (لما ترجع ظاهرة، وكل 5 دقايق): المدير وقّف الموقع أو رجّعه، أو قفل قسم. اللي ما تغيّر ما ينرسم
+  let infoAt = 0, infoRaw = null;
+  async function loadInfo() {
     try {
       const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/site_info', {
         method: 'POST',
@@ -524,22 +640,36 @@
         body: '{}',
       });
       if (!r.ok) throw new Error(r.status);
-      const s = await r.json();
-      const closed = s.closed || [];
+      const s = await r.json(), raw = JSON.stringify(s);
+      infoAt = Date.now();
+      if (raw === infoRaw) return;
+      infoRaw = raw;
+      const closed = s.closed || [], maint = s.maint == null ? null : String(s.maint);
       setClosed(closed);
-      try { localStorage.setItem('yn-web-closed', JSON.stringify(closed)); } catch (e) {}
+      setApp(s.app);
+      setMaint(maint);
+      if (maint != null && W.open) closeChat(false);
+      try {
+        localStorage.setItem('yn-web-closed', JSON.stringify(closed));
+        localStorage.setItem('yn-web-app', JSON.stringify(s.app || null));
+        localStorage.setItem('yn-web-maint', JSON.stringify(maint));
+      } catch (e) {}
       renderPackages(s.packages || []);
       renderAreas(s.areas || []);
       shops = s.shops || [];
       $('shopQ').hidden = shops.length < 6;
       renderShops();
     } catch (e) {
+      if (infoRaw != null) return; // انقطع والصفحة مرسومة: تبقى مثل ما هي
       const msg = 'ما قدرنا نجيب البيانات الآن: حدّث الصفحة، أو راسلنا على الواتساب.';
       $('pkgs').replaceChildren(el('span', 'muted', msg));
       $('areaList').replaceChildren();
       $('shopList').replaceChildren();
     }
-  })();
+  }
+  loadInfo();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - infoAt > 60000) loadInfo(); });
+  setInterval(() => { if (!document.hidden) loadInfo(); }, 300000);
 
   // حالة الشبكة فوق (نفس حساب card_page/status.html): لو ما وصلت ما يطلع شي
   (async () => {
@@ -589,7 +719,11 @@
   })();
 
   // ===== راسلنا =====
-  const W = { dev: null, rev: null, msgs: [], loaded: false, notes: [], open: false, timer: null, seen: 0, busy: false, hist: false };
+  const W = { dev: null, rev: null, msgs: [], loaded: false, theme: null, notes: [], open: false, timer: null, seen: 0, busy: false, hist: 0, up: [], hold: null,
+              reply: null, pin: 0, hid: new Set(), end: true, at: -1 };
+  // سمة المحادثة يختارها المدير، نفس ألوان التطبيق (app/lib/chat_themes.dart): [الخلفية، فقاعتي، فقاعة يوسف نت، النص، الوقت]
+  const THEMES = {"default":["#EFEAE2","#D9FDD3","#FFFFFF","#111B21","#667781"],"sky":["#E3F2FD","#BBDEFB","#FFFFFF","#0D2A3A","#5E7A8C"],"mint":["#E0F2F1","#B2DFDB","#FFFFFF","#103030","#5B7A78"],"rose":["#FCE4EC","#F8BBD0","#FFFFFF","#3A1020","#8C5E6E"],"sand":["#F5EBDD","#FFE0B2","#FFFFFF","#3A2A10","#8C7A5E"],"brand":["#E8EEF1","#5BC2EE","#FFFFFF","#073449","#4F6B78"],"night":["#0B141A","#144D37","#1F2C34","#E9EDEF","#8696A0"]};
+  const EMO = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
   // طابور الإرسال: نفس الكود بالحرف في «راسلنا» (app/lib/hotspot_chat.dart) والقناة (test/chat_outbox_test.dart يقارنهم)
 function ynOutbox(h){
 var q=[],busy=false,tm=null,got={},WAIT=[3000,8000,15000],k;
@@ -622,6 +756,7 @@ remove:function(o){drop(o);draw();}};}
   try {
     W.dev = localStorage.getItem('yn-web-dev');
     W.seen = Number(localStorage.getItem('yn-web-seen') || 0);
+    W.hid = new Set((localStorage.getItem('yn-web-hid') || '').split(',').filter(Boolean)); // «حذف عندي»
   } catch (e) {}
   function newDev() {
     const a = new Uint8Array(16); crypto.getRandomValues(a);
@@ -636,6 +771,7 @@ remove:function(o){drop(o);draw();}};}
         headers: { 'apikey': ANON_KEY, 'Authorization': 'Bearer ' + ANON_KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify(body || {}), signal: ac ? ac.signal : undefined,
       });
+      if (r.status === 423) return { error: 'closed' }; // المدير طفّاه والصفحة مفتوحة من قبل
       if (!r.ok) throw Object.assign(new Error(r.status), { status: r.status });
       const t = await r.text();
       return t ? JSON.parse(t) : null;
@@ -655,51 +791,203 @@ remove:function(o){drop(o);draw();}};}
     return h + ':' + String(m).padStart(2, '0') + '\u00a0' + ap;
   }
   function note(t) { W.notes.push({ t, until: Date.now() + 20000 }); render(); }
+  const FILE = SUPABASE_URL + '/storage/v1/object/public/chat/', fileUrl = (p) => FILE + p.split('/').map(encodeURIComponent).join('/');
+  const adminName = () => $('wcName').textContent || 'يوسف نت';
+  // بدون سمة: فاتح أو ليلي حسب الجوال
+  const DARK = matchMedia('(prefers-color-scheme: dark)');
+  function paint() {
+    const t = THEMES[W.theme] || THEMES[DARK.matches ? 'night' : 'default'];
+    t.forEach((c, i) => $('wc').style.setProperty('--c' + i, c));
+    $('wc').classList.toggle('night', t === THEMES.night);
+  }
+  if (DARK.addEventListener) DARK.addEventListener('change', paint);
+  paint();
+  // صور ورا بعض من نفس الطرف خلال دقيقتين (بدون رد) = ألبوم واحد، نفس قاعدة الصفحة
+  const albumable = (m) => m.mk === 'image' && m.media && !m.deleted && !m.reply;
+  function albums(list) {
+    const g = [];
+    for (const m of list) {
+      const last = g[g.length - 1], prev = last && last[last.length - 1];
+      if (prev && albumable(m) && albumable(prev) && prev.admin === m.admin && Math.abs(Date.parse(m.at) - Date.parse(prev.at)) <= 120000) last.push(m);
+      else g.push([m]);
+    }
+    return g;
+  }
+  function picture(url, cls) {
+    const i = el('img', cls); i.src = url; i.alt = 'صورة'; i.loading = 'lazy';
+    i.onload = () => { if (W.end) $('wcMs').scrollTop = $('wcMs').scrollHeight; }; // طولها ما ينعرف قبل ما تنزل، وآخر رسالة كانت تنزل تحت
+    return i;
+  }
+  const sounds = {};
+  // نفس العنصر كل مرة: لو انرسمت المحادثة من جديد وهو شغّال ما يوقف
+  function sound(url) {
+    if (!sounds[url]) { const a = sounds[url] = el('audio'); a.controls = true; a.preload = 'none'; a.src = url; }
+    return sounds[url];
+  }
+  function quote(r) {
+    const q = el('div', 'q' + (r.admin ? ' a' : ''));
+    q.append(el('b', '', r.admin ? adminName() : 'أنت'), r.deleted ? '🚫 انحذفت' : r.text || 'مرفق');
+    return q;
+  }
+  // رسالة وحدة، أو ألبوم
+  function bubble(g) {
+    const m = g[0], last = g[g.length - 1], b = el('div', 'm' + (m.admin ? '' : ' me'));
+    const off = (t) => b.appendChild(el('span', 'off', t));
+    if (m.reply) b.appendChild(quote(m.reply));
+    if (g.length > 1) {
+      const box = el('div', 'alb n' + Math.min(g.length, 4)), urls = g.map((x) => fileUrl(x.media));
+      g.slice(0, 4).forEach((x, i) => {
+        const c = el('div', 'ai'); c.appendChild(picture(urls[i]));
+        if (i === 3 && g.length > 4) c.appendChild(el('span', 'more', '+' + (g.length - 4)));
+        c.onclick = () => gallery(urls, i);
+        hold(c, x); box.appendChild(c);
+      });
+      b.appendChild(box);
+    } else if (m.deleted) off('🚫 انحذفت هذي الرسالة');
+    else if (m.mk && !m.media) off('انتهت مدة حفظ الملف');
+    else if (m.mk === 'image') { const i = picture(fileUrl(m.media), 'im'); i.onclick = () => gallery([i.src], 0); b.appendChild(i); }
+    else if (m.mk === 'voice') b.appendChild(sound(fileUrl(m.media)));
+    else if (m.mk === 'file') {
+      const a = el('a', 'pdf'); a.href = fileUrl(m.media); a.target = '_blank'; a.rel = 'noopener';
+      a.append(el('b', '', 'PDF'), (m.mn || 'ملف').replace(/\.pdf$/i, '')); b.appendChild(a);
+    } else b.append(m.text || '');
+    b.appendChild(el('span', 'tm', (g.some((x) => x.pinned) ? '📌 ' : '') + (m.ed && !m.deleted ? 'معدّلة · ' : '')
+      + (g.length > 1 ? g.length + ' صور · ' : '') + hm(last.at) + (m.admin ? '' : ' ✓')));
+    const rs = [...new Set(g.flatMap((x) => [x.ra, x.ru]).filter(Boolean))];
+    if (rs.length) { b.appendChild(el('em', '', rs.join(' '))); b.classList.add('rx'); }
+    if (g.length === 1) hold(b, m);
+    return b;
+  }
+  // اللي ما انرسل بعد (رسالة أو صورة): 🕒، والفاشل يبقى بزرين
+  function waiting(o, text, again, del) {
+    const b = el('div', 'm me' + (o.st === 0 ? ' pend' : ''));
+    if (o.reply) b.appendChild(quote(o.reply));
+    b.append(text);
+    if (o.st !== 2) b.appendChild(el('span', 'tm', hm(o.at) + (o.st === 1 ? ' ✓' : '')));
+    else {
+      const f = el('div', 'nosent', 'ما انرسلت '), x = el('button', '', 'إعادة'), y = el('button', '', 'حذف');
+      x.type = y.type = 'button'; x.onclick = again; y.onclick = del;
+      f.append(x, y); b.appendChild(f);
+    }
+    return b;
+  }
   function render() {
-    const box = $('wcMs');
-    const atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
-    const rows = [];
-    if (!W.msgs.length && !out.items().length) {
-      const w = el('div', 'm', 'هلا 👋 اسألنا عن الباقات أو التغطية في منطقتك أو أي شي، ونرد عليك هنا.');
-      rows.push(w);
-    }
-    for (const m of W.msgs) {
-      const b = el('div', 'm' + (m.admin ? '' : ' me') + (m.deleted ? ' del' : ''));
-      if (m.deleted) b.textContent = 'انحذفت هذي الرسالة';
-      else {
-        const url = m.media ? SUPABASE_URL + '/storage/v1/object/public/chat/' + m.media.split('/').map(encodeURIComponent).join('/') : null;
-        if (url && m.mk === 'image') { const i = el('img'); i.src = url; i.alt = 'صورة'; i.loading = 'lazy'; b.appendChild(i); }
-        else if (url && m.mk === 'voice') { const a = el('audio'); a.controls = true; a.preload = 'none'; a.src = url; b.appendChild(a); }
-        else if (url && m.mk === 'file') { const a = el('a', '', '📄 ' + (m.mn || 'ملف')); a.href = url; a.target = '_blank'; a.rel = 'noopener'; b.appendChild(a); }
-        else b.appendChild(document.createTextNode(m.text || ''));
-      }
-      b.appendChild(el('span', 'tm', (m.ed ? 'معدّلة · ' : '') + hm(m.at)));
-      rows.push(b);
-    }
-    // اللي في الطابور: 🕒 لين تنرسل، والفاشلة تبقى بنصها وزرين
-    for (const o of out.items()) {
-      const b = el('div', 'm me' + (o.st === 0 ? ' pend' : ''), o.text);
-      if (o.st !== 2) b.appendChild(el('span', 'tm', hm(o.at)));
-      else {
-        const f = el('div', 'nosent', 'ما انرسلت ');
-        const again = el('button', '', 'إعادة'), del = el('button', '', 'حذف');
-        again.type = del.type = 'button';
-        again.onclick = () => out.retry(); del.onclick = () => out.remove(o);
-        f.append(again, del); b.appendChild(f);
-      }
-      rows.push(b);
-    }
+    const box = $('wcMs'), top = box.scrollTop, msgs = W.msgs.filter((m) => !W.hid.has(String(m.id)));
+    paint();
+    const rows = albums(msgs).map(bubble);
+    if (!W.msgs.length && !out.items().length && !W.up.length) rows.push(el('div', 'm hi', 'هلا 👋 اسألنا عن الباقات أو التغطية في منطقتك أو أي شي، ونرد عليك هنا.'));
+    for (const o of out.items()) rows.push(waiting(o, o.text, () => out.retry(), () => out.remove(o)));
+    for (const u of W.up) rows.push(waiting(u, '📷 ' + (u.tag ? u.tag + ' ' : '') + 'صورة', () => retryPhotos(), () => { W.up = W.up.filter((x) => x !== u); render(); }));
     const now = Date.now();
     W.notes = W.notes.filter((n) => n.until > now);
     for (const n of W.notes) rows.push(el('div', 'nt', n.t));
     box.replaceChildren(...rows);
-    if (atEnd || W.forceEnd) { box.scrollTop = box.scrollHeight; W.forceEnd = false; }
+    // المثبّتة فوق، والضغط يعرض اللي بعدها
+    const pins = msgs.filter((m) => m.pinned && !m.deleted), k = W.pin % (pins.length || 1);
+    $('wcPin').hidden = !pins.length;
+    if (pins.length) $('wcPin').textContent = '📌 ' + (pins.length > 1 ? (k + 1) + '/' + pins.length + ' ' : '') + pins[k].text;
+    // طالع يقرا القديم: ما ينزل لآخرها مع كل رسالة
+    box.scrollTop = W.end ? box.scrollHeight : top; W.at = box.scrollTop;
     badge();
+  }
+  // W.end = الزائر عند آخر رسالة. الحركة اللي سوّاها render نفسه (W.at) ما تنحسب: القائمة تقصر لحظة لين تنرسم صورها
+  $('wcMs').addEventListener('scroll', function () {
+    if (this.scrollTop === W.at) return;
+    W.at = -1; W.end = this.scrollHeight - this.scrollTop - this.clientHeight < 60;
+  }, { passive: true });
+  $('wcPin').addEventListener('click', () => { W.pin++; render(); });
+
+  // ضغطة مطوّلة (أو الزر اليمين في الكمبيوتر) = القائمة، والسحب لجنب 60 بكسل = رد، نفس الصفحة
+  function hold(d, m) {
+    let tm = null, x0 = 0, y0 = 0, dx = 0, on = false, sw = false;
+    const end = (ok) => {
+      clearTimeout(tm); on = false; if (!sw) return; sw = false;
+      d.style.transition = 'transform .15s'; d.style.transform = ''; setTimeout(() => { d.style.transition = ''; }, 160);
+      if (ok && Math.abs(dx) >= 60) replyTo(m);
+    };
+    d.addEventListener('touchstart', (e) => {
+      end(false); // إصبع ثاني نزل وهو يسحب
+      if (e.touches.length > 1 || e.target.closest('audio')) return; // سحب شريط الصوت تقديم مو رد
+      on = true; dx = 0; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; tm = setTimeout(() => { on = false; openMenu(m); }, 500);
+    }, { passive: true });
+    d.addEventListener('touchmove', (e) => {
+      if (!on) return;
+      const x = e.touches[0].clientX - x0, y = e.touches[0].clientY - y0;
+      if (Math.abs(x) > 8 || Math.abs(y) > 8) clearTimeout(tm);
+      if (m.deleted || (!sw && (Math.abs(x) <= 10 || Math.abs(x) <= Math.abs(y)))) return;
+      sw = true; dx = Math.max(-90, Math.min(90, x)); d.style.transform = 'translateX(' + dx + 'px)'; if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    // القائمة طلعت وإصبعه لسا نازل: رفعه ما ينحسب ضغطة عليها (كانت تنقفل، أو يضغط زر تحت إصبعه)
+    d.addEventListener('touchend', (e) => { if (over) e.preventDefault(); end(true); }); d.addEventListener('touchcancel', () => end(false));
+    d.addEventListener('contextmenu', (e) => { e.preventDefault(); clearTimeout(tm); openMenu(m); });
+  }
+  function closed() { return document.documentElement.classList.contains('coff'); } // المدير طفّى «راسلنا» في الموقع: قراءة بس
+  function replyTo(m) { if (m && closed()) return; W.reply = m && { id: m.id, admin: m.admin, text: m.text }; showReply(); if (m) $('wcT').focus(); }
+  function showReply() {
+    $('wcRp').hidden = !W.reply;
+    if (W.reply) $('wcRp').firstElementChild.textContent = (W.reply.admin ? adminName() : 'أنت') + ': ' + (W.reply.text || 'مرفق');
+  }
+  function takeReply() { const r = W.reply; replyTo(null); return r; }
+  $('wcRp').lastElementChild.addEventListener('click', () => replyTo(null));
+
+  // طبقة فوق المحادثة (قائمة رسالة أو صورة)، وحدة بس: زر الرجوع وEsc يقفلونها هي ومو المحادثة
+  let over = null;
+  function openOver(node) {
+    if (over) return;
+    document.activeElement.blur(); // الكيبورد ما يغطي نص القائمة
+    over = node; document.body.appendChild(node);
+    try { history.pushState({ wc: W.hist, over: 1 }, ''); } catch (e) {}
+  }
+  function closeOver(fromBack) {
+    if (!over) return;
+    over.remove(); over = null;
+    if (!fromBack && history.state && history.state.over) history.back();
+  }
+  function openMenu(m) {
+    const bg = el('div', 'wcmenu'), card = el('div', 'cd');
+    const button = (to, cls, text, fn) => { const b = to.appendChild(el('button', cls, text)); b.type = 'button'; b.onclick = () => { closeOver(); fn(); }; };
+    // نفس دوال الصفحة، والجهاز 'web:<رقمه>' (update_v139)
+    const act = (fn, more) => rpc(fn, { p_device: 'web:' + W.dev, p_id: m.id, ...more }).catch(() => null).then((r) => {
+      if (r && r.error === 'closed') return chatOff(true);
+      if (!r || r.error) note(r && r.error === 'too_old' ? 'فات عليها أكثر من يومين.' : r && r.error === 'blocked' ? ERR.blocked : 'ما ضبطت: جرّب مرة ثانية.');
+      fresh(() => {});
+    });
+    if (!m.deleted) {
+      const er = card.appendChild(el('div', 'er'));
+      for (const e of EMO) button(er, m.ru === e ? 'on' : '', e, () => act('chat_user_react', { p_emoji: m.ru === e ? '' : e }));
+      if (!closed()) button(card, 'it', 'رد', () => replyTo(m));
+      if (!m.mk) button(card, 'it', 'نسخ', () => { if (navigator.clipboard) navigator.clipboard.writeText(m.text).catch(() => {}); });
+    }
+    button(card, 'it dl', 'حذف عندي', () => {
+      W.hid.add(String(m.id));
+      try { localStorage.setItem('yn-web-hid', [...W.hid].slice(-300).join(',')); } catch (e) {}
+      render();
+    });
+    if (!m.admin && !m.deleted && Date.now() - Date.parse(m.at) < 172800000) button(card, 'it dl', 'حذف عند الكل', () => act('chat_user_delete'));
+    bg.appendChild(card); bg.onclick = (e) => { if (e.target === bg) closeOver(); };
+    openOver(bg);
+  }
+  // عارض الصور: التالي والسابق بالسحب أو الأزرار أو الأسهم
+  function gallery(urls, i) {
+    const g = el('div', 'wcgal'), im = el('img'), c = el('span');
+    const button = (cls, t, label, fn) => { const b = el('button', cls, t); b.type = 'button'; b.setAttribute('aria-label', label); b.onclick = fn; return b; };
+    const p = button('gp', '›', 'السابقة', () => g.turn(-1)), n = button('gn', '‹', 'التالية', () => g.turn(1));
+    g.turn = (k) => {
+      if (!urls[i + k]) return;
+      i += k; im.src = urls[i]; c.textContent = urls.length > 1 ? (i + 1) + ' / ' + urls.length : ''; p.hidden = !i; n.hidden = i === urls.length - 1;
+    };
+    g.onclick = (e) => { if (e.target === g) closeOver(); };
+    let x0 = 0;
+    g.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    g.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) g.turn(dx < 0 ? 1 : -1); });
+    g.append(im, c, button('gx', '×', 'إغلاق', () => closeOver()), p, n); g.turn(0);
+    openOver(g);
   }
   function badge() {
     const unread = W.msgs.filter((m) => m.admin && m.id > W.seen).length;
     $('fabN').hidden = W.open || !unread;
     $('fabN').textContent = unread;
+    document.documentElement.classList.toggle('unr', unread > 0);
   }
   async function poll() {
     if (!W.dev || W.busy) return;
@@ -707,13 +995,18 @@ remove:function(o){drop(o);draw();}};}
     try {
       const r = await rpc('web_chat_poll', { p_device: W.dev, p_rev: W.rev, p_read: W.open });
       W.loaded = true;
-      if (r && r.msgs) { W.rev = r.rev; W.msgs = r.msgs; W.blocked = r.blocked; }
+      if (r && r.msgs) {
+        W.rev = r.rev; W.msgs = r.msgs; W.theme = r.theme; W.blocked = r.blocked;
+        W.up = W.up.filter((u) => !u.path || !r.msgs.some((m) => m.media === u.path));
+      }
       out.read();
       if (r && r.msgs) render();
       if (W.open) markSeen();
       return true;
     } catch (e) { return false; } finally { W.busy = false; }
   }
+  // قراءة كاملة الآن (ينتظر السؤال الشغّال): cb(وصلت؟)
+  function fresh(cb) { if (W.busy) { setTimeout(() => fresh(cb), 300); return; } W.rev = null; poll().then((ok) => cb(ok === true)); }
   function markSeen() {
     const last = W.msgs.reduce((a, m) => (m.admin && m.id > a ? m.id : a), W.seen);
     if (last !== W.seen) { W.seen = last; try { localStorage.setItem('yn-web-seen', String(last)); } catch (e) {} }
@@ -747,8 +1040,7 @@ remove:function(o){drop(o);draw();}};}
   };
   // الرسايل تنرسل وحدة ورا وحدة بالترتيب، والفاشلة تبقى في المحادثة (كانت ترجع للخانة فوق اللي يكتبه الزائر)
   const out = ynOutbox({
-    key: 'yn-web-out', msgs: () => W.msgs, loaded: () => W.loaded, draw: () => render(),
-    fresh: function again(cb) { if (W.busy) { setTimeout(() => again(cb), 300); return; } W.rev = null; poll().then((ok) => cb(ok === true)); },
+    key: 'yn-web-out', msgs: () => W.msgs, loaded: () => W.loaded, draw: () => render(), fresh,
     sent: () => { W.rev = null; visit(); poll().then(schedule); }, // الزيارة تنربط بالمحادثة على طول
     lost: () => note('ما وصلت: تأكد إنك متصل بالنت.'),
     refused: (r, o) => {
@@ -757,29 +1049,34 @@ remove:function(o){drop(o);draw();}};}
         out.remove(o); $('wcT').value = [o.text, $('wcT').value].filter(Boolean).join('\n'); autoGrow(); askName(); return true;
       }
       if (e === 'blocked') setBlocked(true);
+      if (e === 'closed') { chatOff(true); return true; } // الرسالة تبقى بنصها، ومكان الكتابة الواتساب
       note(ERR[e] || 'ما انرسلت: جرّب مرة ثانية.');
       return e === 'too_many' || e === 'blocked';
     },
     send: (o, cb) => rpc('web_chat_send', { p_device: W.dev, p_text: o.text, p_name: o.more.name || null, p_phone: o.more.phone || null,
-                                            p_ua: navigator.userAgent.slice(0, 300) }).then((r) => cb(r, false), (e) => cb(null, netErr(e))),
+                                            p_ua: navigator.userAgent.slice(0, 300), p_reply: o.reply ? o.reply.id : null })
+      .then((r) => cb(r, false), (e) => cb(null, netErr(e))),
   });
-  addEventListener('online', () => out.retry(true));
+  addEventListener('online', () => { out.retry(true); retryPhotos(true); });
   function openChat() {
-    W.open = true;
+    if (W.open) { $('wcT').focus(); return; }
+    W.open = W.end = true;
     $('wc').hidden = false; $('fab').hidden = true;
-    W.forceEnd = true;
     render(); loadProfile(); poll(); schedule();
     setTimeout(() => $('wcT').focus(), 50);
     // زر الرجوع في الجوال يقفلها (شاشة كاملة). في الكمبيوتر نافذة جنب الصفحة: ضغطة على قسم كانت تقفلها
-    W.hist = matchMedia('(max-width: 600px)').matches;
-    if (W.hist) try { history.pushState({ wc: 1 }, ''); } catch (e) {}
+    // الرقم يميّزها عن فتحة قبلها رجع لها المتصفح بزر «التالي»
+    W.hist = matchMedia('(max-width: 600px)').matches ? Date.now() : 0;
+    if (W.hist) try { history.pushState({ wc: W.hist }, ''); } catch (e) {}
   }
   function closeChat(fromBack) {
     if (!W.open) return;
+    const st = history.state || {}, back = (over && st.over ? 1 : 0) + (W.hist && st.wc === W.hist ? 1 : 0);
     W.open = false;
+    closeOver(true); replyTo(null); Object.values(sounds).forEach((a) => a.pause());
     $('wc').hidden = true; $('fab').hidden = false;
     badge(); schedule();
-    if (!fromBack && history.state && history.state.wc) history.back();
+    if (!fromBack && back) history.go(-back);
   }
   document.querySelectorAll('[data-chat]').forEach((b) => b.addEventListener('click', openChat));
   // www.yousefnet.com/#chat (زر «راسلنا» في صفحة حالة الشبكة): المحادثة تنفتح على طول
@@ -788,14 +1085,22 @@ remove:function(o){drop(o);draw();}};}
     openChat();
   }
   $('wcX').addEventListener('click', () => closeChat(false));
-  addEventListener('popstate', () => { if (W.hist) closeChat(true); });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeChat(false); });
+  addEventListener('popstate', (e) => {
+    const st = e.state || {};
+    if (!st.over) closeOver(true);
+    if (W.hist && st.wc !== W.hist) closeChat(true);
+  });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { if (over) closeOver(); else closeChat(false); }
+    else if (over && over.turn && /^Arrow(Left|Right)$/.test(e.key)) over.turn(e.key === 'ArrowLeft' ? 1 : -1);
+  });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && W.open) poll(); });
 
+  function needDev() { if (!W.dev) { W.dev = newDev(); W.loaded = true; try { localStorage.setItem('yn-web-dev', W.dev); } catch (e) {} } }
   function send(text, name, phone) {
-    if (!W.dev) { W.dev = newDev(); W.loaded = true; try { localStorage.setItem('yn-web-dev', W.dev); } catch (e) {} }
-    W.forceEnd = true;
-    out.push(text, null, { name, phone });
+    needDev();
+    W.end = true;
+    out.push(text, takeReply(), { name, phone });
   }
   function askName() {
     $('wcWho').hidden = false; $('wcBar').hidden = true;
@@ -806,27 +1111,113 @@ remove:function(o){drop(o);draw();}};}
     e.preventDefault();
     const t = $('wcT').value.trim();
     if (!t) return;
-    let known = false;
-    try { known = !!localStorage.getItem('yn-web-name'); } catch (e2) {}
-    if (!known && !W.msgs.length && !out.items().length) { askName(); return; }
+    if (isNew()) { askName(); return; }
     $('wcT').value = ''; autoGrow();
     send(t);
   });
   $('wcWho').addEventListener('submit', (e) => {
     e.preventDefault();
-    const n = $('wcN').value.trim(), ph = digits($('wcP').value.trim()), t = $('wcT').value.trim();
+    const n = $('wcN').value.trim(), ph = digits($('wcP').value.trim()), t = $('wcT').value.trim(), h = W.hold;
     if (!n) { $('wcN').focus(); return; }
     try { localStorage.setItem('yn-web-name', n); } catch (e2) {}
     $('wcWho').hidden = true; $('wcBar').hidden = false;
     $('wcT').value = ''; autoGrow();
     if (t) send(t, n, ph);
+    W.hold = null; if (h) sendPhotos(h, n, ph);
   });
   function autoGrow() { const t = $('wcT'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 120) + 'px'; }
-  $('wcT').addEventListener('input', autoGrow);
+  $('wcT').addEventListener('input', () => { autoGrow(); typing($('wcT').value.trim() ? 't' : ''); });
+  // «يكتب…» عند المدير (update_v139): كل 3 ثواني بالكثير، و'' لما يفضى الحقل
+  let tyS = '', tyAt = 0;
+  function typing(k) {
+    if (!W.msgs.length || k === tyS && (!k || Date.now() - tyAt < 3000)) return;
+    tyS = k; tyAt = Date.now(); rpc('chat_typing', { p_device: 'web:' + W.dev, p_kind: k }).catch(() => {});
+  }
   $('wcT').addEventListener('keydown', (e) => {
     // الكمبيوتر: Enter يرسل وShift+Enter سطر جديد
     if (e.key === 'Enter' && !e.shiftKey && matchMedia('(pointer: fine)').matches) { e.preventDefault(); $('wcBar').requestSubmit(); }
   });
+  // الصور (بطلب يوسف مثل الصفحة): تتصغّر 1280 JPEG، ترتفع لـ chat/u/<الجهاز>/ ثم web_chat_send_media (update_v139)
+  function webName() { try { return localStorage.getItem('yn-web-name') || null; } catch (e) { return null; } }
+  const isNew = () => !webName() && !W.msgs.length && !out.items().length && !W.up.length; // أول رسالة: نسأله عن اسمه
+  function rid() { const c = 'abcdefghijklmnopqrstuvwxyz0123456789'; let s = ''; for (let i = 0; i < 20; i++) s += c[Math.floor(Math.random() * 36)]; return s; }
+  // '' = ارتفعت، أو السبب: limit = السيرفر رفض (حد الصور بالساعة أو المرفوع اللي ما انرسل)، net = النت
+  function putFile(blob, path) {
+    return new Promise((done) => {
+      const x = new XMLHttpRequest();
+      x.open('POST', FILE.replace('/public/', '/') + path, true);
+      x.setRequestHeader('apikey', ANON_KEY); x.setRequestHeader('Content-Type', 'image/jpeg'); x.timeout = 60000;
+      x.onload = () => done(x.status < 300 ? '' : x.status === 403 || /403|Unauthorized|row-level/i.test(x.responseText) ? 'limit' : 'net');
+      x.onerror = x.ontimeout = () => done('net');
+      x.send(blob);
+    });
+  }
+  function shrink(file) {
+    return new Promise((done) => {
+      const im = new Image(), url = URL.createObjectURL(file);
+      im.onerror = () => { URL.revokeObjectURL(url); done(null); };
+      im.onload = () => {
+        const k = Math.min(1, 1280 / Math.max(im.width, im.height)), c = el('canvas');
+        c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url); c.toBlob(done, 'image/jpeg', 0.75);
+      };
+      im.src = url;
+    });
+  }
+  // يرجّع '' لو وصلت، وإلا السبب
+  async function sendPhoto(u) {
+    if (u.path) { // ارتفعت قبل وما عرفنا هل انرسلت: نشوف المحادثة أول (poll يشيلها لو وصلت) عشان ما تنرسل مرتين
+      if (!await new Promise(fresh)) return 'net';
+      if (!W.up.includes(u)) return '';
+    } else {
+      const blob = await shrink(u.file), path = 'u/' + W.dev + '/' + rid() + '.jpg';
+      const why = blob ? await putFile(blob, path) : 'bad';
+      if (why) return why;
+      u.path = path;
+    }
+    try {
+      const r = await rpc('web_chat_send_media', { p_device: W.dev, p_path: u.path, p_name: u.name || webName(), p_phone: u.phone || null,
+                                                   p_ua: navigator.userAgent.slice(0, 300), p_reply: u.reply ? u.reply.id : null });
+      return r && r.ok ? '' : r && r.error || 'invalid';
+    } catch (e) { return netErr(e) ? 'net' : 'invalid'; }
+  }
+  // وحدة ورا وحدة بالترتيب، وتوقف كلها عند أول فشل مثل الصفحة (اللي ترتفع وما تنرسل تنحسب على حد الجهاز)، و«إعادة» تكمّلها
+  const PHOTO = { net: 'ما انرسلت الصورة: تأكد إنك متصل بالنت.', limit: 'وصلت حد الصور: جرّب بعد شوي.', bad: 'الصورة ما تنقرا.', blocked: ERR.blocked, too_many: ERR.too_many };
+  let sending = false;
+  async function nextPhoto() {
+    const u = W.up.find((x) => x.st === 0);
+    if (sending || !u) return;
+    sending = true;
+    const why = await sendPhoto(u);
+    sending = false;
+    if (!why) { u.st = 1; visit(); fresh(schedule); }
+    else if (why === 'bad') W.up = W.up.filter((x) => x !== u);
+    else if (why === 'need_name') { W.hold = W.up.map((x) => x.file); W.up = []; askName(); } // المحادثة انحذفت والاسم ما هو محفوظ
+    else W.up.forEach((x) => { if (x.st === 0) { x.st = 2; x.no = why !== 'net'; } });
+    if (why === 'invalid') u.path = null;
+    if (why === 'blocked') setBlocked(true);
+    if (why === 'closed') chatOff(true); // المدير طفّاه والصفحة مفتوحة من قبل: الصورة تبقى، ومكان الكتابة الواتساب
+    else if (why && why !== 'need_name') note(PHOTO[why] || 'ما انرسلت الصورة: جرّب مرة ثانية.');
+    render(); nextPhoto();
+  }
+  // net: رجع النت، فاللي رفضها السيرفر تبقى لين يضغط «إعادة»
+  function retryPhotos(net) { W.up.forEach((u) => { if (u.st === 2 && !(net && u.no)) u.st = 0; }); render(); nextPhoto(); }
+  function sendPhotos(files, name, phone) {
+    const list = [...files].slice(0, 10);
+    if (!list.length) return;
+    needDev();
+    if (!name && isNew()) { W.hold = list; askName(); return; }
+    const reply = takeReply(), at = new Date().toISOString();
+    W.up.push(...list.map((file, i) => ({ file, name, phone, at, st: 0, reply: i ? null : reply, tag: list.length > 1 ? (i + 1) + '/' + list.length : '' })));
+    W.end = true;
+    if (files.length > 10) note('10 صور بالكثير بالمرة: تنرسل أول 10.');
+    render(); nextPhoto();
+  }
+  $('wcClip').addEventListener('click', () => { $('wcFl').value = ''; $('wcFl').click(); });
+  $('wcCam').addEventListener('click', () => { $('wcFc').value = ''; $('wcFc').click(); });
+  $('wcFl').addEventListener('change', function () { sendPhotos(this.files); this.value = ''; });
+  $('wcFc').addEventListener('change', function () { sendPhotos(this.files); this.value = ''; });
   if (W.dev) { poll(); schedule(); }
 
   // ===== الزيارة (update_v129): أي قسم شاف وكم قعد ونوع جهازه، والمحظور ما يراسل ولا يسجّل طلب =====
@@ -873,7 +1264,7 @@ remove:function(o){drop(o);draw();}};}
     if (!a) return;
     const h = a.getAttribute('href') || '';
     const k = a.hasAttribute('data-chat') ? 'chat' : /wa\.yousefnet\.com|wa\.me/.test(h) ? 'wa' : /news\.yousefnet\.com/.test(h) ? 'news'
-      : /status\.html/.test(h) ? 'status' : h.startsWith('tel:') ? 'call' : a.closest('#shopList') ? 'map' : null;
+      : /dl\.yousefnet\.com/.test(h) ? 'app' : /status\.html/.test(h) ? 'status' : h.startsWith('tel:') ? 'call' : a.closest('#shopList') ? 'map' : null;
     if (k) V.seen.add(k);
   }, true);
   document.addEventListener('visibilitychange', () => {
