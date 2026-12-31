@@ -111,6 +111,7 @@
   .sub { color: var(--muted); margin: 0 0 14px; font-size: 14px; }
   .ltr { direction: ltr; unicode-bidi: isolate; font-weight: 700; }
   .muted { color: var(--muted); }
+  .lk { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; } /* زر بشكل رابط وسط الكلام */
 
   /* الباقات: السعر هو الأوضح، ولون الفئة شريط فوق بكتابة تنقرا عليه */
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -295,7 +296,7 @@
   .sMsg.ok { color: #0B7A4B; font-weight: 700; } .sMsg.err { color: #C0392B; }
   @media (prefers-color-scheme: dark) { .sMsg.ok { color: #5BD69A; } .sMsg.err { color: #FF8A80; } }
   [hidden] { display: none !important; }
-  .blk .fab, .blk #wc, .blk [data-chat], .blk details.ask { display: none !important; }
+  .blk .fab, .blk #wc, .blk [data-chat], .blk .ifc, .coff .ifc, .blk details.ask { display: none !important; }
   /* المدير طفّى «راسلنا» في الموقع (site_info.closed فيها chat): الزر يختفي، والمحادثة المفتوحة يطلع فيها الواتساب بدل
      الكتابة. ولو وصلت الزائر رسالة من المدير وما قراها (unr) يبقى الزر عشان يقراها */
   #wcOff { display: none; background: var(--card); color: var(--ink); border-top: 1px solid var(--line); padding: 14px 12px; gap: 10px 14px; flex-wrap: wrap; align-items: center; justify-content: center; font-size: 14.5px; }
@@ -327,7 +328,7 @@
   <div class="hr">
     <div>
       <h1>إنترنت لاسلكي <em>سريع</em><br>في منطقتك</h1>
-      <p>اشترِ كرت من أقرب محل، اتصل بشبكة يوسف نت، واكتب رقم الكرت. بس كذا.</p>
+      <p>اشترِ كرت من أقرب محل أو منا مباشرة، اتصل بشبكة يوسف نت، واكتب رقم الكرت. بس كذا.</p>
       <div class="btns">
         <div>
           <a class="btn" href="#packages">الباقات والأسعار</a>
@@ -379,11 +380,12 @@
   <section id="how">
     <h2>كيف أدخل النت</h2>
     <ol class="steps">
-      <li><span>اشترِ كرت من أي محل في <a href="#shops">قائمة المحلات</a>.</span></li>
+      <li><span>اشترِ كرت من أي محل في <a href="#shops">قائمة المحلات</a>، أو من يوسف نت مباشرة: <span class="ifc"><button type="button" class="lk" data-chat>راسلنا</button> أو </span><a href="https://wa.yousefnet.com" rel="noopener">واتساب</a>.<span class="ifapp" hidden> وتقدر تشتريه من <a href="guide.html#wallet">التطبيق</a>.</span></span></li>
       <li><span>من إعدادات الواي فاي في جوالك اتصل بشبكة يوسف نت.</span></li>
       <li><span>تطلع لك صفحة الدخول لحالها (لو ما طلعت افتح <span class="ltr">yousefnet.com</span>).</span></li>
       <li><span>اكتب رقم الكرت واضغط دخول، أو امسح الباركود اللي على الكرت.</span></li>
     </ol>
+    <p style="margin:14px 0 0"><a href="guide.html"><b>الشرح كامل بالصور</b></a> <span class="muted">(التطبيق والمحفظة والنت المجاني، وحل المشاكل)</span></p>
   </section>
 
   <section id="areas">
@@ -410,7 +412,7 @@
 
   <section id="shops">
     <h2>وين أشتري كرت</h2>
-    <p class="sub">المحلات اللي تبيع كروت يوسف نت.</p>
+    <p class="sub">المحلات اللي تبيع كروت يوسف نت. وتقدر تشتري منا مباشرة: <span class="ifc"><button type="button" class="lk" data-chat>راسلنا</button> أو </span><a href="https://wa.yousefnet.com" rel="noopener">واتساب</a><span class="ifapp" hidden>، أو من <a href="guide.html#wallet">التطبيق</a></span>.</p>
     <input class="filter" id="shopQ" type="search" placeholder="ابحث باسم المحل أو المنطقة" hidden>
     <div id="shopList"><span class="muted">لحظة…</span></div>
   </section>
@@ -448,7 +450,9 @@
     <div class="links">
       <a href="https://news.yousefnet.com/news.html">القناة</a>
       <a href="https://card.yousefnet.com/status.html">حالة الشبكة</a>
+      <a href="guide.html">طريقة الاستخدام</a>
       <a href="https://card.yousefnet.com/shops.html">دليل أصحاب المحلات</a>
+      <a href="terms.html">شروط الاستخدام</a>
       <a href="privacy.html">الخصوصية</a>
     </div>
     <div>© <span id="yr"></span> يوسف نت</div>
@@ -592,6 +596,7 @@
   function setApp(a) {
     const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
     $('app').hidden = !a || (ios && !a.ios);
+    document.querySelectorAll('.ifapp').forEach((e) => { e.hidden = $('app').hidden; }); // «أو من التطبيق» في «من وين أشتري»
   }
   try { setApp(JSON.parse(localStorage.getItem('yn-web-app'))); } catch (e) {}
   // المدير وقّف الموقع للصيانة (site_info.maint: null = شغّال، نص ولو فاضي = رسالته): شاشة الصيانة بدل الأقسام.

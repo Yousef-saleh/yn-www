@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طريقة الاستخدام · يوسف نت</title>
+<meta name="description" content="كيف تدخل نت يوسف نت بالكرت أو من التطبيق، وتشحن المحفظة، وتستفيد من النت المجاني والسحوبات، وحل المشاكل المعروفة.">
+<meta name="theme-color" content="#073449">
+<link rel="canonical" href="https://www.yousefnet.com/guide.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="طريقة الاستخدام · يوسف نت">
+<meta property="og:description" content="الدخول بالكرت، التطبيق، المحفظة، النت المجاني والسحوبات، خطوة خطوة.">
+<meta property="og:url" content="https://www.yousefnet.com/guide.html">
+<meta property="og:site_name" content="يوسف نت">
+<meta property="og:locale" content="ar_YE">
+<meta property="og:image" content="https://www.yousefnet.com/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<!-- أسماء الأزرار داخل class="k" لازم تطابق التطبيق بالحرف. وبدون سكربت ولا شي من برّا: الصفحة تنفتح قبل الدخول بكرت -->
+<style>
+  @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 400; font-display: swap; src: url(fonts/IBMPlexSansArabic-Regular.woff2) format("woff2"); }
+  @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 700; font-display: swap; src: url(fonts/IBMPlexSansArabic-Bold.woff2) format("woff2"); }
+  :root { --navy: #073449; --sky: #5BC2EE; --bg: #F4F8FA; --card: #fff; --ink: #10222C; --muted: #5E7480; --line: #E2EBF0; --link: #0A6C95;
+          --tint: #E2F3FC; --icon: #0A5F85; --warn: #6B450B; --warnbg: #FFF3D6; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #08202C; --card: #0E2C3B; --ink: #EAF4F8; --muted: #9DB6C2; --line: #1C3E4F; --link: #5BC2EE;
+          --tint: #164257; --icon: #8FD6F5; --warn: #FFD98A; --warnbg: #3A2F12; } }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; line-height: 1.8; }
+  a { color: var(--link); }
+  .w { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+
+  header { position: relative; overflow: hidden; background: linear-gradient(150deg, #052A3C 0%, #0A4A67 58%, #1580A8 100%); color: #fff; padding: 18px 0 28px; }
+  header::before { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; left: -170px; top: -230px; pointer-events: none;
+                   border: 1.5px solid rgba(255,255,255,.08); box-shadow: 0 0 0 50px rgba(255,255,255,.025), 0 0 0 100px rgba(255,255,255,.02); }
+  header .w { position: relative; }
+  .home { display: inline-flex; align-items: center; color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; }
+  .home img { width: 42px; height: 42px; border-radius: 12px; display: block; margin-left: 10px; }
+  h1 { font-size: 28px; margin: 18px 0 2px; line-height: 1.4; }
+  header p { margin: 0; color: #C9E6F5; }
+
+  .toc { margin: 16px 0 0; }
+  .toc a { display: inline-block; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 7px 15px; margin: 0 0 8px 6px;
+           color: var(--ink); text-decoration: none; font-weight: 700; font-size: 15px; }
+
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; margin: 12px 0; scroll-margin-top: 12px; }
+  h2 { display: flex; align-items: center; margin: 0 0 6px; font-size: 21px; line-height: 1.4; }
+  h2 span { flex: none; width: 44px; height: 44px; border-radius: 14px; background: var(--tint); display: flex; align-items: center; justify-content: center; margin-left: 12px; }
+  h2 svg { width: 24px; height: 24px; fill: var(--icon); }
+  p { margin: 6px 0; }
+  .lead { color: var(--muted); }
+
+  .steps { list-style: none; margin: 12px 0 0; padding: 0; counter-reset: s; }
+  .steps > li { position: relative; counter-increment: s; padding: 3px 46px 14px 0; min-height: 46px; }
+  .steps > li::before { content: counter(s); position: absolute; right: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff;
+                        font-weight: 700; line-height: 34px; text-align: center; }
+  @media (prefers-color-scheme: dark) { .steps > li::before { background: #1580A8; } }
+  /* خط يوصل الخطوات ببعض */
+  .steps > li:not(:last-child)::after { content: ""; position: absolute; right: 16px; top: 38px; bottom: 2px; width: 2px; background: var(--line); }
+  .steps small, .facts small { display: block; color: var(--muted); font-size: 14.5px; line-height: 1.75; }
+  .facts { margin: 10px 0 0; padding: 0 20px 0 0; }
+  .facts li { margin: 6px 0; }
+  .facts li::marker { color: var(--sky); }
+
+  /* اسم زر أو خانة مثل ما تطلع قدامه */
+  .k { display: inline-block; background: var(--tint); color: var(--ink); border-radius: 9px; padding: 0 9px; font-weight: 700; line-height: 1.75; }
+  .ltr { direction: ltr; unicode-bidi: isolate; font-weight: 700; word-break: break-word; }
+  .tip, .note { border-radius: 14px; padding: 11px 14px; margin-top: 10px; font-size: 15px; }
+  .tip { background: var(--tint); }
+  .tip .k { background: var(--card); }
+  .note { background: var(--warnbg); color: var(--warn); }
+
+  .shots { display: flex; overflow-x: auto; margin: 14px -18px 0; padding: 4px 18px 6px; -webkit-overflow-scrolling: touch; }
+  figure { margin: 0 0 0 14px; flex: none; width: 200px; text-align: center; }
+  figure:last-child { margin-left: 0; }
+  figure:only-child { margin: 0 auto; }
+  figure img { width: 200px; height: auto; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(7,52,73,.12); display: block; }
+  figcaption { font-size: 13.5px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+
+  /* شكل تقريبي لصفحة الدخول */
+  .mock { width: 200px; border-radius: 22px; padding: 18px 14px 16px; background: linear-gradient(150deg, #052A3C, #0A4A67 60%, #1580A8); color: #fff; font-size: 13.5px; line-height: 1.5; box-shadow: 0 6px 18px rgba(7,52,73,.12); }
+  .mock img { width: 46px; height: 46px; margin: 0 auto 12px; border: 0; border-radius: 13px; box-shadow: none; }
+  .mock div { border-radius: 12px; padding: 10px 8px; margin-top: 9px; }
+  .mock .f { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); }
+  .mock .g { background: var(--sky); color: #052A3C; font-weight: 700; }
+  .mock .q { background: none; border: 1px dashed rgba(255,255,255,.45); direction: ltr; }
+
+  details { border-top: 1px solid var(--line); }
+  details:first-of-type { border-top: 0; margin-top: 4px; }
+  summary { position: relative; list-style: none; cursor: pointer; font-weight: 700; padding: 13px 0 13px 28px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; position: absolute; left: 6px; top: 22px; width: 9px; height: 9px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  details[open] summary::after { transform: rotate(-135deg); top: 26px; }
+  details p { margin: 0 0 14px; }
+
+  .ask { text-align: center; }
+  .ask h2 { justify-content: center; }
+  .ask a { display: inline-block; background: var(--navy); color: #fff; border-radius: 14px; padding: 10px 24px; margin: 8px 4px 0; text-decoration: none; font-weight: 700; }
+  .ask a.line { background: none; color: var(--link); border: 2px solid var(--sky); padding: 8px 22px; }
+  @media (prefers-color-scheme: dark) { .ask a { background: #1580A8; } }
+
+  footer { padding: 10px 0 40px; color: var(--muted); font-size: 14.5px; text-align: center; }
+  footer a { margin: 0 8px; display: inline-block; }
+
+  @media (min-width: 860px) {
+    section { padding: 26px 28px; }
+    .two { display: flex; align-items: flex-start; }
+    .two > .t { flex: 1; min-width: 0; }
+    .two > .shots { flex: none; margin: 6px 28px 0 0; padding: 0; overflow: visible; }
+    figure, figure img, .mock { width: 210px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print { .toc, .ask { display: none; } section { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="w">
+    <a class="home" href="/"><img src="logo.png" alt="" width="42" height="42"><span>يوسف نت</span></a>
+    <h1>طريقة الاستخدام</h1>
+    <p>من أول كرت لين المحفظة والسحوبات، خطوة خطوة.</p>
+  </div>
+</header>
+
+<main class="w">
+  <nav class="toc" aria-label="المحتويات">
+    <a href="#card">الدخول بالكرت</a><a href="#link">كرت وصلك برابط</a><a href="#app">التطبيق</a><a href="#wallet">المحفظة</a><a href="#free">النت المجاني</a><a href="#channel">القناة والسحوبات</a><a href="#help">مشاكل وحلولها</a>
+  </nav>
+
+  <section id="card">
+    <h2><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg></span>الدخول بالكرت</h2>
+    <p class="lead">الكروت تلقاها في <a href="/#shops">المحلات</a> القريبة منك، أو من يوسف نت مباشرة: <a href="/#chat">راسلنا</a> أو <a href="https://wa.yousefnet.com" rel="noopener">واتساب</a>، أو من <a href="#wallet">التطبيق</a>. وأسعارها في <a href="/#packages">الباقات</a>.</p>
+    <div class="two">
+      <div class="t">
+        <ol class="steps">
+          <li>من إعدادات الواي فاي في جوالك اتصل بشبكة <b>يوسف نت</b>.</li>
+          <li>صفحة الدخول تطلع لك لحالها.<small>ما طلعت؟ افتح المتصفح واكتب <span class="ltr">yousefnet.com</span></small></li>
+          <li>اختر السرعة، واكتب رقم الكرت في خانة <span class="k">أدخل رقم الكرت هنا</span><small>على الكرت رمز؟ اضغط <span class="k">QR CODE</span> وصوّره بدل ما تكتب.</small></li>
+          <li>اضغط <span class="k">دخول الإنترنت</span></li>
+        </ol>
+        <ul class="facts">
+          <li><b>مدة الكرت تبدأ من أول دخول</b>، مو من يوم ما اشتريته.</li>
+          <li>الكرت <b>لجهاز واحد في نفس الوقت</b>. تبغى تنقله لجهاز ثاني؟ افتح <span class="ltr">yousefnet.com</span> من الجهاز الأول واضغط <span class="k">تسجيل الخروج</span>، وبعدها ادخل من الثاني.</li>
+          <li>كم باقي لك؟ افتح <span class="ltr">yousefnet.com</span> وأنت داخل، أو شوفه من التطبيق.</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <figure><div class="mock" aria-hidden="true"><img src="logo.png" alt=""><div class="f">اختار سرعة الإنترنت</div><div class="f">أدخل رقم الكرت هنا</div><div class="g">دخول الإنترنت</div><div class="q">QR CODE</div></div><figcaption>شكل تقريبي لصفحة الدخول</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="link">
+    <h2><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></span>كرت وصلك برابط</h2>
+    <p class="lead">الكرت ممكن يوصلك بالواتساب أو برسالة، من المحل أو من يوسف نت مباشرة، بدل الكرت الورقي.</p>
+    <div class="two">
+      <div class="t">
+        <ol class="steps">
+          <li>اتصل بواي فاي <b>يوسف نت</b>، وافتح الرابط.<small>ينفتح حتى لو ما دخلت النت.</small></li>
+          <li>اضغط <span class="k">اعرض رقم الكرت</span></li>
+          <li>اضغط <span class="k">ادخل النت بهذا الكرت</span><small>أو <span class="k">نسخ الرقم</span> واكتبه في صفحة الدخول.</small></li>
+        </ol>
+        <div class="note">الرابط ينفتح <b>مرة وحدة وعلى جوال واحد</b>، والكرت ينقفل على أول جهاز يدخل فيه. افتحه من الجوال اللي بتستخدمه، ولا ترسله إلا لصاحبه.</div>
+        <div class="tip" id="iphone"><b>آيفون بنظام iOS 18 أو أحدث؟</b> قبل أول دخول افتح الإعدادات، ثم Wi-Fi، واضغط علامة (i) جنب شبكة يوسف نت، ومن «عنوان Wi-Fi خاص» <span class="ltr">(Private Wi-Fi Address)</span> اختر «ثابت» <span class="ltr">(Fixed)</span>. بدونها الآيفون يبدّل عنوانه كل أسبوعين، والكرت يحسبه جوال ثاني.</div>
+        <div class="tip"><b>عندك التطبيق؟</b> في الأندرويد الرابط ينفتح فيه: اضغط <span class="k">افتح الكرت</span> وينحفظ ويدخلك. ولو انفتح في المتصفح كمّل منه عادي. وفي الآيفون انسخ الرسالة كلها، والصقها في صفحة <span class="k">كرت جديد</span></div>
+      </div>
+      <div class="shots">
+        <figure><img src="guide/card.jpg" width="480" height="933" alt="صفحة الكرت وفيها رقمه وزر الدخول" loading="lazy"><figcaption>صفحة الكرت</figcaption></figure>
+        <figure><img src="guide/link.jpg" width="480" height="933" alt="نافذة «افتح الكرت» في التطبيق" loading="lazy"><figcaption>نفس الرابط في التطبيق</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="app">
+    <h2><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg></span>تطبيق يوسف نت</h2>
+    <p class="lead">يدخلك النت بضغطة، ويوريك كم باقي من كرتك، وينبّهك قبل ما يخلص.</p>
+    <div class="two">
+      <div class="t">
+        <ol class="steps">
+          <li>حمّله من <a class="ltr" href="https://dl.yousefnet.com/">dl.yousefnet.com</a><small>خطوات التثبيت لجوالك مكتوبة هناك. وفي الأندرويد يتحمّل من واي فاي يوسف نت حتى لو ما دخلت بكرت.</small></li>
+          <li>افتحه وأنت على واي فاي <b>يوسف نت</b>، واضغط <span class="k">ضيف كرت</span></li>
+          <li>اضغط <span class="k">صوّر الكرت</span> والرقم ينقرا لحاله، أو اكتبه بيدك. وبعدها <span class="k">حفظ ودخول</span></li>
+          <li>المرات الجاية يدخلك لحاله، أو تضغط <span class="k">دخول النت</span></li>
+        </ol>
+        <ul class="facts">
+          <li>من زر الشخص فوق (<span class="k">حسابي</span>): التنبيهات، والمظهر الفاتح والمظلم، وقفل التطبيق بالبصمة، ورصيدك على شاشة جوالك.</li>
+          <li>من <span class="k">المحلات</span>: أقرب محل لك، وأسعار الكروت. ومن <a href="#wallet">المحفظة</a> تشتري منا مباشرة.</li>
+          <li>طلع لك <span class="k">حدّث الآن</span>؟ اضغطه، وكروتك تبقى محفوظة.</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <figure><img src="guide/add.jpg" width="480" height="933" alt="صفحة «كرت جديد»: صوّر الكرت أو اكتب رقمه" loading="lazy"><figcaption>ضيف كرتك</figcaption></figure>
+        <figure><img src="guide/net.jpg" width="480" height="933" alt="صفحة «النت»: الباقي من الكرت ومدته" loading="lazy"><figcaption>كم باقي لك</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="wallet">
+    <h2><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg></span>المحفظة</h2>
+    <p class="lead">تشحنها مرة، وتشتري كروتك من التطبيق أي وقت بدون ما تروح المحل. تلقاها في تبويب <span class="k">المحفظة</span>، ولو ما طلع لك فالبيع من التطبيق موقّف الآن.</p>
+    <div class="two">
+      <div class="t">
+        <ol class="steps">
+          <li>أول مرة: اضغط <span class="k">سوّي محفظة</span>، واكتب اسمك ورقم جوالك. ويصير لك <b>رقم محفظة</b>.</li>
+          <li>اضغط <span class="k">اشحن المحفظة</span>، واختر اللي يناسبك:
+            <small><b>كاش:</b> ادفع ليوسف نت، وقل له رقم محفظتك.</small>
+            <small><b>حوالة:</b> حوّل على واحد من الحسابات اللي في التطبيق، واكتب المبلغ، وحط صورة الحوالة، واضغط <span class="k">أرسل الحوالة</span></small></li>
+          <li>أول ما نتأكد إن المبلغ وصل ينضاف لرصيدك، ويوصلك إشعار.</li>
+          <li>اضغط على الكرت اللي تبغاه، وبعدها <span class="k">اشترِ</span><small>ينحفظ في التطبيق وتدخل فيه.</small></li>
+        </ol>
+        <div class="note">حوّل على الحسابات اللي <b>داخل التطبيق</b> بس. وصلك رقم ثاني من أحد؟ تأكد منا قبل ما تحوّل.</div>
+        <div class="tip"><b>غيّرت جوالك؟</b> كلّمنا نعطيك رمز، وفي الجوال الجديد اضغط <span class="k">عندي محفظة من جوالي القديم</span> واكتبه، فتنتقل محفظتك برصيدها.</div>
+      </div>
+      <div class="shots">
+        <figure><img src="guide/wallet.jpg" width="480" height="933" alt="صفحة المحفظة: الرصيد والكروت" loading="lazy"><figcaption>الرصيد والكروت<br>(الأسعار هنا مثال)</figcaption></figure>
+        <figure><img src="guide/topup.jpg" width="480" height="933" alt="صفحة شحن المحفظة: كاش أو حوالة" loading="lazy"><figcaption>كاش أو حوالة</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="free">
+    <h2><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/></svg></span>النت المجاني</h2>
+    <p class="lead">أوقات نفتح النت مجاناً: للكل، أو للي عندهم التطبيق.</p>
+    <div class="two">
+      <div class="t">
+        <ul class="facts">
+          <li><b>من صفحة الدخول:</b> يطلع لك إن النت مجاني الآن، اضغط <span class="k">ادخل مجاناً</span></li>
+          <li><b>من التطبيق:</b> اضغط الدائرة <span class="k">ادخل مجاناً</span></li>
+          <li>وأنت داخل بالمجاني <b>ما ينصرف شي من كرتك</b>.</li>
+          <li>ممكن يكون لكل جوال وقت محدد، ويطلع لك كم باقي.</li>
+          <li>لما يخلص وقتك أو نوقفه، ترجع لكرتك.</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <figure><img src="guide/free.jpg" width="480" height="933" alt="دائرة «ادخل مجاناً» في التطبيق" loading="lazy"><figcaption>النت المجاني في التطبيق</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="channel">
+    <h2><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"/></svg></span>القناة والسحوبات</h2>
+    <p class="lead">العروض والكروت المجانية والسحوبات كلها في القناة: من تبويب <span class="k">القناة</span> في التطبيق، أو <a href="https://news.yousefnet.com/news.html">من المتصفح</a>.</p>
+    <div class="two">
+      <div class="t">
+        <ol class="steps">
+          <li>اضغط <span class="k">انضم</span> واكتب اسمك.<small>الانضمام مجاني. واسمح بالإشعارات عشان ما يفوتك شي.</small></li>
+          <li>نزل سحب؟ اضغط <span class="k">اشترك في السحب</span> قبل ما يجي وقته.</li>
+          <li>نزلت كروت مجانية؟ اضغط <span class="k">خذ كرتك المجاني</span><small>الكمية محدودة، والأسرع ياخذ.</small></li>
+          <li>أي كرت تاخذه أو تفوز فيه يبقى لك في <span class="k">كروتي</span></li>
+        </ol>
+        <div class="note">أول مرة تشترك في سحب أو تاخذ كرت، لازم جوالك يكون على <b>واي فاي يوسف نت</b> عشان نعرفه.</div>
+        <div class="tip"><b>عضو من قبل في المتصفح؟</b> لا تنضم من جديد: في التطبيق اضغط <span class="k">أنا عضو من قبل في المتصفح</span> وتنتقل عضويتك وكروتك.</div>
+        <p><a href="terms.html#draws">شروط السحوبات</a></p>
+      </div>
+      <div class="shots">
+        <figure><img src="guide/draw.jpg" width="480" height="933" alt="سحب في القناة وزر الاشتراك فيه" loading="lazy"><figcaption>سحب في القناة</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="help">
+    <h2><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg></span>مشاكل وحلولها</h2>
+    <details><summary>صفحة الدخول ما طلعت</summary>
+      <p>افتح المتصفح واكتب <span class="ltr">yousefnet.com</span>. ما فتحت؟ طفّي بيانات الجوال وأي برنامج VPN، وافصل الواي فاي وارجع اتصل.</p></details>
+    <details><summary>النت مقطوع أو بطيء</summary>
+      <p>شوف <a href="https://card.yousefnet.com/status.html">حالة الشبكة</a>: لو فيه عطل معروف يكون مكتوب. ما فيه شي؟ طفّي المودم أو الصحن دقيقة وشغّله. وجرّب تقرب من الواي فاي، أو تختار سرعة ثانية.</p></details>
+    <details><summary>يقول الكرت مستخدم في جهاز آخر</summary>
+      <p>الكرت لجهاز واحد في نفس الوقت. اطلع منه في الجهاز الأول وجرّب. وما دخلت فيه من جهاز ثاني؟ كلّمنا.</p></details>
+    <details><summary>يقول الكرت مقترن بجهاز آخر</summary>
+      <p>الكرت اللي وصلك برابط أو اشتريته من التطبيق ينقفل على أول جهاز يدخل فيه. لو هو كرتك وغيّرت جوالك كلّمنا ونفتحه لك.<br><b>وعلى نفس الآيفون؟</b> الآيفون يبدّل عنوانه من نفسه: <a href="#iphone">ثبّته كذا</a>، وكلّمنا نفتح الكرت.</p></details>
+    <details><summary>الكرت ما يدخل</summary>
+      <p>راجع الأرقام وحدة وحدة، أو صوّره من التطبيق. وما ضبط؟ كلّمنا ومعك صورة الكرت. ولا تجرّب أرقام كثيرة: الشبكة توقف الجوال اللي يغلط كثير.</p></details>
+    <details><summary>يقول أنت محظور</summary>
+      <p>يصير بعد أرقام غلط كثيرة، وينفك لحاله بعد مدة. انتظر وادخل بالرقم الصحيح. وطوّل؟ كلّمنا.</p></details>
+    <details><summary>الكرت خلص بسرعة</summary>
+      <p>كثير من التطبيقات تحدّث وتحمّل وأنت ما تدري. وقّف التحديث التلقائي في متجر جوالك، ورفع الصور لحاله. وفي الأندرويد فعّل «إيقاف تحديثات جوجل» في صفحة الدخول أو من السرعة في التطبيق. ولو دخلت من مودم البيت، كل اللي عليه يصرفون من كرتك.</p></details>
+    <details><summary>رابط الكرت يقول إنه انفتح من قبل</summary>
+      <p>انفتح من جوال ثاني أو من متصفح ثاني. جرّب تفتحه من المتصفح اللي فتحته فيه أول مرة. وما فتحته أنت؟ ارجع للي أرسله لك.</p></details>
+    <details><summary>غيّرت جوالي</summary>
+      <p><b>الكرت الورقي:</b> اطلع منه في القديم، واكتب رقمه في الجديد.<br><b>كرت الرابط أو التطبيق:</b> كلّمنا نفتحه لك.<br><b>المحفظة:</b> كلّمنا نعطيك رمز النقل.</p></details>
+  </section>
+
+  <section class="ask">
+    <h2>ما لقيت جوابك؟</h2>
+    <p class="lead">قل لنا وش يطلع قدامك، ومعه صورة الشاشة لو تقدر.</p>
+    <a href="/#chat">راسلنا</a><a class="line" href="https://wa.yousefnet.com" rel="noopener">واتساب</a>
+  </section>
+</main>
+
+<footer class="w">
+  <a href="/">موقع يوسف نت</a><a href="terms.html">شروط الاستخدام</a><a href="privacy.html">الخصوصية</a>
+</footer>
+</body>
+</html>
